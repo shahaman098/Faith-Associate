@@ -16,10 +16,16 @@ export const metadata: Metadata = {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ publication?: string | string[] }>;
+  searchParams: Promise<{
+    publication?: string | string[];
+    interest?: string | string[];
+    email?: string | string[];
+  }>;
 }) {
-  const { publication } = await searchParams;
+  const { publication, interest, email } = await searchParams;
   const requestedPublication = typeof publication === "string" ? publication : undefined;
+  const requestedInterest = typeof interest === "string" ? interest : undefined;
+  const requestedEmail = typeof email === "string" ? email : undefined;
   const { settings, page } = await loadCmsPage("/contact");
   const blocks = page?.blocks as Record<string, any> | undefined;
   const hero = blocks?.hero;
@@ -88,7 +94,11 @@ export default async function ContactPage({
             )}
           </div>
 
-          <ContactForm publicationTitle={requestedPublication} />
+          <ContactForm
+            publicationTitle={requestedPublication}
+            defaultInterest={requestedInterest}
+            defaultEmail={requestedEmail}
+          />
         </div>
       </section>
       <section className="bg-[var(--soft)] py-10 lg:py-12">

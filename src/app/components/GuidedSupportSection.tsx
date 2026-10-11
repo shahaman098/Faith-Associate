@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -244,7 +243,7 @@ function buildDestinationUrl(href: string, email: string, topic: string) {
 export function GuidedSupportSection({ content }: { content?: HomeBlocks["guidedSupport"] }) {
   const data = content ?? {
     image: "/assets/real/guided-support-training.jpg",
-    title: "We champion the bold to achieve the extraordinary.",
+    title: "Which service do you require",
     body: "Answer two questions and put our thinking to work on your challenges.",
     topics,
   };
@@ -357,10 +356,12 @@ export function GuidedSupportSection({ content }: { content?: HomeBlocks["guided
             src={data.image}
             alt="Faith Associates trainer delivering a community workshop"
             path="guidedSupport.image"
+            positionPath="guidedSupport.imagePosition"
             fill
             sizes="(max-width: 1024px) 100vw, 460px"
             quality={90}
-            className="object-cover object-[62%_center]"
+            defaultPosition="62% 50%"
+            className="object-cover"
             priority
           />
         </div>

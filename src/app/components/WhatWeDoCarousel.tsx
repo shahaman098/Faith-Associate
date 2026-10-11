@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 
 export type CapabilityItem = {
   title: string;
   body: string;
   icon: "institution" | "security" | "cohesion" | "networks";
+  href: string;
 };
 
 type WhatWeDoCarouselProps = {
@@ -187,20 +189,37 @@ export function WhatWeDoCarousel({ items }: WhatWeDoCarouselProps) {
       }}
     >
       {items.map((item, index) => (
-        <article
+        <Link
           key={item.title}
+          href={item.href || "/services"}
           data-capability-slide="true"
-          className="group flex h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col text-center sm:w-auto sm:shrink sm:snap-none sm:text-left"
+          className="group relative flex h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col rounded-[1.75rem] border border-[var(--line)] bg-white px-6 py-7 text-center shadow-[0_18px_50px_rgba(7,19,29,0.06)] transition duration-300 hover:-translate-y-1 hover:border-[var(--blue-light)] hover:shadow-[0_24px_60px_rgba(7,19,29,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--blue)] sm:w-auto sm:shrink sm:snap-none sm:px-7 sm:py-8 sm:text-left"
         >
           <div className="flex flex-col items-center gap-3 sm:items-start">
-            <span className="inline-flex size-11 items-center justify-center text-[var(--blue)] transition duration-300 group-hover:text-[var(--blue-dark)]">
+            <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-[var(--soft)] text-[var(--blue)] transition duration-300 group-hover:bg-[var(--blue)]/10 group-hover:text-[var(--blue-dark)]">
               <CapabilityIcon type={item.icon} />
             </span>
-            <p className="capability-index">0{index + 1}</p>
+            <p className="capability-index transition duration-300 group-hover:text-[var(--blue)]">0{index + 1}</p>
           </div>
           <h3 className="type-title mt-4 text-[1.25rem] text-[var(--ink)] sm:text-[1.4rem]">{item.title}</h3>
           <p className="type-body mt-3 text-sm text-[var(--muted)] sm:mt-4">{item.body}</p>
-        </article>
+          <span className="type-cta mt-6 inline-flex items-center justify-center gap-2 text-[var(--blue)] transition duration-300 group-hover:text-[var(--blue-dark)] sm:justify-start">
+            Learn more
+            <svg aria-hidden="true" className="size-4 transition duration-300 group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M4 8h7M8.5 3.5 13 8l-4.5 4.5"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.7"
+              />
+            </svg>
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-6 bottom-0 h-[3px] origin-left scale-x-0 rounded-full bg-[var(--red)] transition duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 sm:inset-x-7"
+          />
+        </Link>
       ))}
     </div>
   );

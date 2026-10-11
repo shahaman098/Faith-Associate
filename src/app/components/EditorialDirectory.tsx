@@ -66,7 +66,7 @@ export function EditorialDirectory({
 
       <section className="py-12 lg:py-20">
         <div className="section-shell">
-          <div className="grid gap-y-12 md:grid-cols-2 md:gap-x-7 lg:grid-cols-3">
+          <div className="grid gap-y-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-16">
             {items.map((item, index) => (
               <Link href={`${basePath}/${item.slug}`} key={item.slug} className="group block">
                 <div className="media-frame relative aspect-[1.25/1]">

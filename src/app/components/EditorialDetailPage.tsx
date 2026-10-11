@@ -22,7 +22,15 @@ function ArrowIcon() {
   );
 }
 
-export function EditorialDetailPage({ data, settings }: { data: EditorialPageData; settings?: SiteSettingsData | null }) {
+export function EditorialDetailPage({
+  data,
+  settings,
+  kind = "service",
+}: {
+  data: EditorialPageData;
+  settings?: SiteSettingsData | null;
+  kind?: "service" | "project";
+}) {
   const related = publications
     .filter((publication) => {
       const words = `${data.title} ${data.summary}`
@@ -37,6 +45,22 @@ export function EditorialDetailPage({ data, settings }: { data: EditorialPageDat
   const primaryHref = data.zohoFormUrl ? "#booking-form" : (data.externalUrl ?? "/contact");
   const primaryLabel =
     data.ctaLabel ?? (data.zohoFormUrl ? "Book / enquire" : "Start a conversation");
+  const isProject = kind === "project";
+  const opportunityEyebrow = isProject ? "Programme overview" : "The opportunity";
+  const supportEyebrow = isProject ? "What to expect" : "How we help";
+  const supportTitle = isProject
+    ? "A programme built to connect people, ideas and action."
+    : "Focused support, built around the institution.";
+  const supportBody = isProject
+    ? "Each programme is designed to create useful momentum, practical insight and stronger sector connections for the institutions involved."
+    : "Every engagement begins with context. We adapt the scope, delivery and level of support to the organisation, its people and the outcome required.";
+  const outcomesEyebrow = isProject ? "Why it matters" : "What changes";
+  const outcomesTitle = isProject
+    ? "What participants and partners take forward."
+    : "From intention to confident delivery.";
+  const discussionLabel = isProject ? "Talk to the team" : "Discuss your needs";
+  const secondaryLabel = isProject ? "View all projects" : "View publications";
+  const secondaryHref = isProject ? "/projects" : "/publications";
 
   return (
     <main id="main-content" className="min-h-screen bg-white text-[var(--ink)]">
@@ -55,7 +79,7 @@ export function EditorialDetailPage({ data, settings }: { data: EditorialPageDat
       <section className="bg-[var(--soft)] py-12 lg:py-20">
         <div className="section-shell grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <p className="type-eyebrow text-[var(--blue)]">The opportunity</p>
+            <p className="type-eyebrow text-[var(--blue)]">{opportunityEyebrow}</p>
             {data.stat ? (
               <div className="mt-8 border-t border-[var(--line)] pt-6">
                 <p className="type-display text-[clamp(2.5rem,4vw,3.5rem)] text-[var(--ink)]">{data.stat.value}</p>
@@ -84,14 +108,13 @@ export function EditorialDetailPage({ data, settings }: { data: EditorialPageDat
         <div className="section-shell">
           <div className="grid gap-6 border-b border-[var(--line)] pb-10 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="type-eyebrow text-[var(--blue)]">How we help</p>
+              <p className="type-eyebrow text-[var(--blue)]">{supportEyebrow}</p>
               <h2 className="type-display mt-4 max-w-[13ch] text-[clamp(1.85rem,3.6vw,2.75rem)] text-[var(--ink)]">
-                Focused support, built around the institution.
+                {supportTitle}
               </h2>
             </div>
             <p className="type-body max-w-xl text-sm text-[var(--muted)] lg:justify-self-end lg:text-[1.05rem]">
-              Every engagement begins with context. We adapt the scope, delivery and level of support
-              to the organisation, its people and the outcome required.
+              {supportBody}
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4">
@@ -117,9 +140,9 @@ export function EditorialDetailPage({ data, settings }: { data: EditorialPageDat
           </div>
           <div className="flex items-center px-7 py-14 sm:px-12 lg:px-16 lg:py-20 xl:px-24">
             <div className="max-w-xl">
-              <p className="type-eyebrow text-white/50">What changes</p>
+              <p className="type-eyebrow text-white/50">{outcomesEyebrow}</p>
               <h2 className="type-display mt-5 text-[clamp(1.85rem,3.6vw,2.75rem)]">
-                From intention to confident delivery.
+                {outcomesTitle}
               </h2>
               <div className="mt-8 grid gap-4">
                 {data.outcomes.map((outcome) => (
@@ -138,7 +161,7 @@ export function EditorialDetailPage({ data, settings }: { data: EditorialPageDat
                 </a>
               ) : (
                 <Link href="/contact" className="btn-primary mt-8">
-                  Discuss your needs <ArrowIcon />
+                  {discussionLabel} <ArrowIcon />
                 </Link>
               )}
             </div>
@@ -176,10 +199,10 @@ export function EditorialDetailPage({ data, settings }: { data: EditorialPageDat
               </h2>
             </div>
             <Link
-              href="/publications"
+              href={secondaryHref}
               className="type-cta inline-flex items-center gap-2 text-[var(--blue)] transition duration-300 hover:text-[var(--blue-dark)]"
             >
-              View all publications <ArrowIcon />
+              {secondaryLabel} <ArrowIcon />
             </Link>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">

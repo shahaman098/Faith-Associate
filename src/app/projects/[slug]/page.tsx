@@ -23,5 +23,5 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const entry = await getEntry("project", slug, { preferDraft });
   const project = entry ? ({ slug: entry.slug, ...entry.data } as typeof projects[number]) : getProject(slug);
   if (!project) notFound();
-  return <CmsPage path={`/projects/${slug}`} blocks={page?.blocks}><EditorialDetailPage data={project} settings={settings} /></CmsPage>;
+  return <CmsPage path={`/projects/${slug}`} blocks={page?.blocks}><EditorialDetailPage data={project} settings={settings} kind="project" /></CmsPage>;
 }

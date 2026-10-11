@@ -74,10 +74,12 @@ export function WhoWeAreSection({ content }: { content?: HomeBlocks["whoWeAre"] 
             src={data.image}
             alt={data.imageAlt}
             path="whoWeAre.image"
+            positionPath="whoWeAre.imagePosition"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             quality={90}
-            className="object-cover object-center transition duration-700 hover:scale-[1.03]"
+            defaultPosition="50% 42%"
+            className="object-cover transition duration-700 hover:scale-[1.03]"
             priority
           />
         </div>

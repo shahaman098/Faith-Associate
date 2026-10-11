@@ -145,15 +145,15 @@ const homeBlocks: HomeBlocks = {
     title: "What we do",
     body: "Specialist consultancy across governance, security, leadership and international networks.",
     capabilities: [
-      { title: "Institutional Development", body: "Governance, standards, leadership and practical support for mosques, madrassahs and faith charities.", icon: "institution" },
-      { title: "Protective Security", body: "Training, risk awareness and incident guidance for places of worship and community institutions.", icon: "security" },
-      { title: "Cohesion Programmes", body: "Sport, youth engagement and partnership programmes that build cohesion across communities.", icon: "cohesion" },
-      { title: "Global Networks", body: "International convening, research and knowledge sharing across faith institution leadership networks.", icon: "networks" },
+      { title: "Institutional Development", body: "Governance, standards, leadership and practical support for mosques, madrassahs and faith charities.", icon: "institution", href: "/services/mosque-services" },
+      { title: "Protective Security", body: "Training, risk awareness and incident guidance for places of worship and community institutions.", icon: "security", href: "/services/safety" },
+      { title: "Cohesion Programmes", body: "Sport, youth engagement and partnership programmes that build cohesion across communities.", icon: "cohesion", href: "/projects" },
+      { title: "Global Networks", body: "International convening, research and knowledge sharing across faith institution leadership networks.", icon: "networks", href: "/international" },
     ],
   },
   guidedSupport: {
     image: "/assets/real/guided-support-training.jpg",
-    title: "We champion the bold to achieve the extraordinary.",
+    title: "Which service do you require",
     body: "Answer two questions and put our thinking to work on your challenges.",
     topics: [
       { label: "Mosque Governance", destinations: [["Mosque services & governance", "/services/mosque-services"], ["Policies & procedures", "/services/mosque-policy-and-procedure-development"], ["Election management", "/services/mosque-election-management"]].map(([label, href]) => ({ label, href })) },

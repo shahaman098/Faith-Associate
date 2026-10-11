@@ -46,6 +46,7 @@ export type HomeBlocks = {
   hero: {
     video: string;
     poster: string;
+    posterPosition?: string;
     messages: {
       eyebrow: string;
       title: string;
@@ -58,10 +59,11 @@ export type HomeBlocks = {
   whatWeDo: {
     title: string;
     body: string;
-    capabilities: { title: string; body: string; icon: string }[];
+    capabilities: { title: string; body: string; icon: string; href: string }[];
   };
   guidedSupport: {
     image: string;
+    imagePosition?: string;
     title: string;
     body: string;
     topics: { label: string; destinations: { label: string; href: string }[] }[];
@@ -71,6 +73,7 @@ export type HomeBlocks = {
     title: string;
     body: string[];
     image: string;
+    imagePosition?: string;
     imageAlt: string;
     ctaLabel: string;
     ctaHref: string;
@@ -83,24 +86,25 @@ export type HomeBlocks = {
     eyebrow: string;
     title: string;
     body: string;
-    items: { title: string; image: string; href: string; icon: string }[];
+    items: { title: string; image: string; imagePosition?: string; href: string; icon: string }[];
   };
   newsCarousel: {
     eyebrow: string;
     title: string;
-    items: { title: string; image: string; meta: string; href: string }[];
+    items: { title: string; image: string; imagePosition?: string; meta: string; href: string }[];
   };
   featuredPublications: {
     eyebrow: string;
     title: string;
     tabs: { id: string; label: string }[];
-    items: {
+      items: {
       id: string;
       category: string;
       type: string;
       date: string;
       title: string;
       image: string;
+      imagePosition?: string;
       href: string;
     }[];
   };

@@ -498,7 +498,7 @@ const serviceZohoForms: Record<string, string> = {
   "covid-19-risk-assessment-training-for-mosques-and-madrassahs":
     "https://forms.zohopublic.eu/info157/form/OrderForm/formperma/VNfwTKseXPdj10-i0H2GrEfIHUE4_IjKKcZr_4lEgiU",
   "protect-duty-and-martyns-law-training":
-    "https://forms.zohopublic.eu/info157/form/OrderForm/formperma/VNfwTKseXPdj10-i0H2GrEfIHUE4_IjKKcZr_4lEgiU",
+    "https://forms.zohopublic.eu/info157/form/ContactUsMosqueSecurity/formperma/ZCNXvFCtFWp-bf62mYnIGI_UM-3-np6G5AyF7pvWdKg",
   "mosque-security-risk-assessment":
     "https://forms.zohopublic.eu/info157/form/OrderForm/formperma/VNfwTKseXPdj10-i0H2GrEfIHUE4_IjKKcZr_4lEgiU",
   "mosque-security-training":

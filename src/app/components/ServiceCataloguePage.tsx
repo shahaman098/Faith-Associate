@@ -197,7 +197,7 @@ export function ServiceCataloguePage({
               </div>
 
               {hasCards ? (
-                <div className="mt-10 grid gap-y-12 md:grid-cols-2 md:gap-x-7 lg:grid-cols-3">
+                <div className="mt-10 grid gap-y-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-16">
                   {section.links.map((link, index) => (
                     <OfferingCard key={link.href + link.title} link={link} index={index} />
                   ))}

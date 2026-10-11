@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
   useTransition,
   type ReactNode,
@@ -122,18 +123,28 @@ export function EditProvider({
     initialPageBlocks ?? null,
   );
   const [isPending, startTransition] = useTransition();
+  const dirtyRef = useRef(false);
+  dirtyRef.current = dirty;
 
   const registerPage = useCallback((path: string, blocks: Record<string, unknown> | null) => {
-    setPagePath(path);
-    setPageBlocks(blocks);
-    setDirty(false);
+    setPagePath((currentPath) => {
+      setPageBlocks((currentBlocks) => {
+        if (currentPath === path && currentBlocks && dirtyRef.current) {
+          return currentBlocks;
+        }
+        return blocks;
+      });
+      if (!(currentPath === path && dirtyRef.current)) {
+        setDirty(false);
+      }
+      return path;
+    });
   }, []);
 
   const setPageField = useCallback((path: string, value: unknown) => {
     setPageBlocks((prev) => {
-      if (!prev) return prev;
       setDirty(true);
-      return setPathValue(prev, path, value);
+      return setPathValue(prev ?? {}, path, value);
     });
   }, []);
 

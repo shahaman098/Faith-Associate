@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { EditorialPageData } from "../data/site-content";
+import { services } from "../data/site-content";
 import type { CatalogueLink, CatalogueSection, ServiceCatalogue } from "../data/service-catalogues";
 import { EditorialHero } from "./EditorialHero";
 import { SectionNav } from "./SectionNav";
@@ -51,41 +52,42 @@ function OfferingCard({
 }) {
   const path = `catalogue.sections.${sectionIndex}.links.${index}`;
   return (
-    <article className="group relative flex flex-col bg-white">
+    <article className="group relative flex h-full flex-col">
       {link.image ? (
-        <div className="media-frame relative aspect-[4/3] w-full overflow-hidden">
+        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-[0_16px_34px_-22px_rgba(15,23,42,0.45)]">
           <EditableImage
             src={link.image}
             alt=""
             path={`${path}.image`}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 28vw"
+            className="object-cover transition duration-500 group-hover:scale-[1.035]"
           />
-          <span className="absolute left-0 top-0 flex size-12 items-center justify-center bg-[var(--navy)] text-[13px] font-semibold tracking-[0.08em] text-white sm:size-14">
+          <span className="absolute left-4 top-4 flex size-10 items-center justify-center rounded-xl bg-[var(--navy)] text-xs font-bold text-white shadow-lg">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
       ) : null}
-      <div className="flex flex-1 flex-col justify-between p-6">
+      <div className="flex flex-1 flex-col justify-between pt-6">
         <div>
-          <h3 className="type-title text-[1.2rem] text-[var(--ink)] transition group-hover:text-[var(--blue)]">
+          <span className="block h-1 w-16 rounded-full bg-[var(--blue)]" aria-hidden="true" />
+          <h3 className="type-title mt-5 text-[1.28rem] leading-tight text-[var(--ink)] transition duration-300 group-hover:text-[var(--blue)] sm:text-[1.42rem]">
             <CardLink link={link}>
               <span className="absolute inset-0" aria-hidden="true" />
               <EditableText value={link.title} path={`${path}.title`} />
             </CardLink>
           </h3>
           {link.summary ? (
-            <p className="type-body mt-3 text-[0.95rem] text-[var(--muted)]">
+            <p className="type-body mt-3 line-clamp-3 text-[0.96rem] text-[var(--muted)]">
               <EditableText value={link.summary} path={`${path}.summary`} multiline />
             </p>
           ) : null}
         </div>
         <span
           aria-hidden="true"
-          className="mt-6 inline-flex size-11 items-center justify-center bg-[var(--soft)] text-[var(--blue)] transition group-hover:bg-[var(--red)] group-hover:text-white"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ink)] transition duration-300 group-hover:text-[var(--blue)]"
         >
-          <ArrowIcon />
+          Read more <ArrowIcon className="size-4" />
         </span>
       </div>
     </article>
@@ -104,26 +106,26 @@ function DirectoryRow({
 }) {
   const path = `catalogue.sections.${sectionIndex}.links.${index}`;
   return (
-    <article className="group relative flex items-start gap-5 bg-white p-6">
+    <article className="group relative flex items-start gap-4 border-t border-[var(--line)] bg-white py-6 sm:gap-5">
       <span className="icon-tile">
         <TrainingIcon />
       </span>
       <div className="min-w-0 flex-1">
-        <h3 className="type-title text-[1.1rem] text-[var(--ink)] transition group-hover:text-[var(--blue)]">
+        <h3 className="type-title text-[1.05rem] text-[var(--ink)] transition duration-300 group-hover:text-[var(--blue)] sm:text-[1.1rem]">
           <CardLink link={link}>
             <span className="absolute inset-0" aria-hidden="true" />
             <EditableText value={link.title} path={`${path}.title`} />
           </CardLink>
         </h3>
         {link.summary ? (
-          <p className="type-body mt-2 text-[0.92rem] text-[var(--muted)]">
+          <p className="type-body mt-2 line-clamp-2 text-[0.9rem] text-[var(--muted)]">
             <EditableText value={link.summary} path={`${path}.summary`} multiline />
           </p>
         ) : null}
       </div>
       <span
         aria-hidden="true"
-        className="mt-1 inline-flex size-9 shrink-0 items-center justify-center bg-[var(--soft)] text-[var(--blue)] transition group-hover:bg-[var(--red)] group-hover:text-white"
+        className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--soft)] text-[var(--blue)] transition duration-300 group-hover:bg-[var(--red)] group-hover:text-white"
       >
         <ArrowIcon />
       </span>
@@ -141,18 +143,18 @@ function SectionHead({
   total: number;
 }) {
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-12">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
       <div className="min-w-0">
         <p className="type-eyebrow text-[var(--blue)]">
           {String(sectionIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </p>
-        <h2 className="type-display mt-4 max-w-[18ch] text-[clamp(1.7rem,3vw,2.5rem)] text-[var(--ink)]">
+        <h2 className="type-display mt-3 max-w-[16ch] text-[clamp(1.55rem,2.6vw,2.2rem)] text-[var(--ink)]">
           <EditableText value={section.title} path={`catalogue.sections.${sectionIndex}.title`} />
         </h2>
-        <div className="rule-red mt-5" />
+        <div className="rule-red mt-4" />
       </div>
       {section.summary ? (
-        <p className="type-body max-w-[34rem] text-[1rem] text-[var(--muted)]">
+        <p className="type-body max-w-[28rem] text-[0.98rem] text-[var(--muted)]">
           <EditableText
             value={section.summary}
             path={`catalogue.sections.${sectionIndex}.summary`}
@@ -164,10 +166,85 @@ function SectionHead({
   );
 }
 
+function CatalogueRail({
+  sections,
+  currentSlug,
+  quote,
+}: {
+  sections: { id: string; title: string }[];
+  currentSlug: string;
+  quote?: ServiceCatalogue["quote"];
+}) {
+  const siblings = services.filter((service) => service.slug !== currentSlug);
+
+  return (
+    <aside className="sticky-rail flex flex-col gap-9 lg:pt-1">
+      {sections.length > 1 ? (
+        <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_40px_-28px_rgba(15,23,42,0.55)] lg:block">
+          <p className="type-eyebrow border-b border-slate-200 bg-slate-50 px-5 py-4 text-[var(--blue)]">On this page</p>
+          <nav aria-label="Catalogue sections" className="divide-y divide-slate-200">
+            {sections.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className="type-title flex items-center justify-between gap-3 bg-white px-5 py-4 text-[0.95rem] text-[var(--ink)] transition duration-300 hover:bg-[var(--blue-subtle)] hover:text-[var(--blue)]"
+              >
+                {section.title}
+                <ArrowIcon className="size-3.5 shrink-0 text-[var(--muted)]" />
+              </a>
+            ))}
+          </nav>
+        </div>
+      ) : null}
+
+      {siblings.length ? (
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_40px_-28px_rgba(15,23,42,0.55)]">
+          <p className="type-eyebrow border-b border-slate-200 bg-slate-50 px-5 py-4 text-[var(--blue)]">Other services</p>
+          <nav aria-label="Other service catalogues" className="divide-y divide-slate-200">
+            {siblings.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="type-title flex items-center justify-between gap-3 bg-white px-5 py-4 text-[0.95rem] text-[var(--ink)] transition duration-300 hover:bg-[var(--blue-subtle)] hover:text-[var(--blue)]"
+              >
+                {service.eyebrow}
+                <ArrowIcon className="size-3.5 shrink-0 text-[var(--muted)]" />
+              </Link>
+            ))}
+          </nav>
+        </div>
+      ) : null}
+
+      <div className="rounded-2xl bg-[var(--blue)] p-6 text-white shadow-[0_18px_44px_-24px_rgba(29,99,237,0.75)]">
+        <p className="type-eyebrow text-white/75">How can we help you?</p>
+        <p className="type-title mt-3 text-[1.15rem] leading-snug">
+          Tell us what your institution needs and we will point you to the right next step.
+        </p>
+        <Link href="/contact" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[var(--blue)] transition duration-200 hover:bg-[var(--navy)] hover:text-white">
+          Contact <ArrowIcon />
+        </Link>
+      </div>
+
+      {quote ? (
+        <blockquote className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.45)]">
+          <p className="type-title text-[1.02rem] leading-relaxed text-[var(--ink)]">
+            “<EditableText value={quote.text} path="catalogue.quote.text" multiline />”
+          </p>
+          {quote.attribution ? (
+            <footer className="type-meta mt-4 text-[var(--blue)]">
+              <EditableText value={quote.attribution} path="catalogue.quote.attribution" />
+            </footer>
+          ) : null}
+        </blockquote>
+      ) : null}
+    </aside>
+  );
+}
+
 /**
- * Service category page — dense catalogue of the offerings in one family.
- * One visual system for every category; the old glassmorphic directory variant
- * has been retired in favour of the shared sharp-editorial treatment.
+ * Service category page — a modern catalogue of offerings in one family.
+ * Same information architecture as the WordPress directory (grouped sections,
+ * offering grid, useful rail) with the shared Faith Associates visual system.
  */
 export function ServiceCataloguePage({
   category,
@@ -183,6 +260,10 @@ export function ServiceCataloguePage({
     .filter((section) => section.links.length || section.body?.length || section.bullets?.length)
     .map((section) => ({ id: section.id, title: section.title }));
   const introParagraphs = catalogue.intro ?? category.intro;
+  const closingTitle =
+    category.slug === "mosque-services"
+      ? "Looking to improve the standard of your mosque?"
+      : "Tell us what your institution needs.";
 
   return (
     <main id="main-content" className="min-h-screen bg-white text-[var(--ink)]">
@@ -201,14 +282,14 @@ export function ServiceCataloguePage({
         primaryHref="/contact"
         secondaryLabel="Browse below"
         secondaryHref={`#${sections[0]?.id ?? "catalogue"}`}
+        template="image-led"
       />
 
       <SectionNav sections={navSections} />
 
-      {/* Overview */}
       {introParagraphs.length || catalogue.policyHref ? (
         <section className="band-tight band-soft">
-          <div className="section-shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
+          <div className="section-shell grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end lg:gap-16">
             <div>
               <p className="type-eyebrow text-[var(--blue)]">
                 <EditableText value="Overview" path="overviewEyebrow" />
@@ -230,7 +311,7 @@ export function ServiceCataloguePage({
                   key={paragraph}
                   className={
                     index === 0
-                      ? "type-title text-[1.35rem] leading-snug text-[var(--ink)] sm:text-[1.65rem]"
+                      ? "type-title text-[1.3rem] leading-snug text-[var(--ink)] sm:text-[1.55rem]"
                       : "type-body mt-5 text-[1.02rem] text-[var(--muted)]"
                   }
                 >
@@ -260,142 +341,129 @@ export function ServiceCataloguePage({
         </section>
       ) : null}
 
-      {sections.map((section, sectionIndex) => {
-        const soft = sectionIndex % 2 === 1;
-        const hasCards = section.links.some((link) => link.image);
-        const hasBody = Boolean(section.body?.length);
-        const hasBullets = Boolean(section.bullets?.length);
+      <div id="catalogue" className="band band-white">
+        <div className="section-shell grid gap-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-20">
+          <div className="order-2 min-w-0 lg:order-1">
+            {sections.map((section, sectionIndex) => {
+              const hasCards = section.links.some((link) => link.image);
+              const hasBody = Boolean(section.body?.length);
+              const hasBullets = Boolean(section.bullets?.length);
 
-        return (
-          <section
-            key={section.id}
-            id={section.id}
-            className={`band scroll-mt-24 ${soft ? "band-soft" : "band-white"}`}
-          >
-            <div className="section-shell">
-              <SectionHead section={section} sectionIndex={sectionIndex} total={sections.length} />
+              return (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className={`scroll-mt-28 ${sectionIndex === 0 ? "" : "mt-14 border-t border-[var(--line)] pt-14 sm:mt-16 sm:pt-16"}`}
+                >
+                  <SectionHead section={section} sectionIndex={sectionIndex} total={sections.length} />
 
-              {hasBody || hasBullets || section.image ? (
-                <div className="mt-9 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14">
-                  <div>
-                    {(section.body ?? []).map((paragraph, index) => (
-                      <p
-                        key={paragraph}
-                        className={
-                          index === 0
-                            ? "type-body text-[1.08rem] text-[var(--ink)]"
-                            : "type-body mt-4 text-[1.02rem] text-[var(--muted)]"
-                        }
-                      >
-                        <EditableText
-                          value={paragraph}
-                          path={`catalogue.sections.${sectionIndex}.body.${index}`}
-                          multiline
-                        />
-                      </p>
-                    ))}
-
-                    {hasBullets ? (
-                      <ul className="mt-7 grid gap-px bg-[var(--line)]">
-                        {(section.bullets ?? []).map((bullet, index) => (
-                          <li
-                            key={bullet}
-                            className={`flex items-start gap-4 p-4 ${soft ? "bg-[var(--soft)]" : "bg-white"}`}
+                  {hasBody || hasBullets || section.image ? (
+                    <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
+                      <div>
+                        {(section.body ?? []).map((paragraph, index) => (
+                          <p
+                            key={paragraph}
+                            className={
+                              index === 0
+                                ? "type-body text-[1.05rem] text-[var(--ink)]"
+                                : "type-body mt-4 text-[1rem] text-[var(--muted)]"
+                            }
                           >
-                            <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center bg-[var(--blue)] text-white">
-                              <CheckIcon className="size-4" />
-                            </span>
-                            <span className="type-body text-[0.98rem] text-[var(--ink)]">
-                              <EditableText
-                                value={bullet}
-                                path={`catalogue.sections.${sectionIndex}.bullets.${index}`}
-                                multiline
-                              />
-                            </span>
-                          </li>
+                            <EditableText
+                              value={paragraph}
+                              path={`catalogue.sections.${sectionIndex}.body.${index}`}
+                              multiline
+                            />
+                          </p>
                         ))}
-                      </ul>
-                    ) : null}
 
-                    {section.ctaLabel && section.ctaHref ? (
-                      <Link href={section.ctaHref} className="btn-primary mt-8 w-full sm:w-auto">
-                        {section.ctaLabel} <ArrowIcon />
-                      </Link>
-                    ) : null}
-                  </div>
+                        {hasBullets ? (
+                          <ul className="mt-6 grid gap-px bg-[var(--line)]">
+                            {(section.bullets ?? []).map((bullet, index) => (
+                              <li key={bullet} className="flex items-start gap-4 bg-white p-4">
+                                <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center bg-[var(--blue)] text-white">
+                                  <CheckIcon className="size-4" />
+                                </span>
+                                <span className="type-body text-[0.95rem] text-[var(--ink)]">
+                                  <EditableText
+                                    value={bullet}
+                                    path={`catalogue.sections.${sectionIndex}.bullets.${index}`}
+                                    multiline
+                                  />
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
 
-                  {section.image ? (
-                    <div className="media-frame relative aspect-[4/3] w-full overflow-hidden">
-                      <EditableImage
-                        src={section.image}
-                        alt=""
-                        path={`catalogue.sections.${sectionIndex}.image`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 45vw"
-                        className="object-cover"
-                      />
+                        {section.ctaLabel && section.ctaHref ? (
+                          <Link href={section.ctaHref} className="btn-primary mt-7 w-full sm:w-auto">
+                            {section.ctaLabel} <ArrowIcon />
+                          </Link>
+                        ) : null}
+                      </div>
+
+                      {section.image ? (
+                        <div className="media-frame relative aspect-[4/3] w-full overflow-hidden">
+                          <EditableImage
+                            src={section.image}
+                            alt=""
+                            path={`catalogue.sections.${sectionIndex}.image`}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 36vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : null}
                     </div>
                   ) : null}
-                </div>
-              ) : null}
 
-              {section.links.length ? (
-                <div
-                  className={`mt-9 grid gap-px bg-[var(--line)] ${
-                    hasCards ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"
-                  }`}
-                >
-                  {section.links.map((link, index) =>
-                    hasCards ? (
-                      <OfferingCard
-                        key={link.href + link.title}
-                        link={link}
-                        index={index}
-                        sectionIndex={sectionIndex}
-                      />
-                    ) : (
-                      <DirectoryRow
-                        key={link.href + link.title}
-                        link={link}
-                        index={index}
-                        sectionIndex={sectionIndex}
-                      />
-                    ),
-                  )}
-                </div>
-              ) : null}
-            </div>
-          </section>
-        );
-      })}
-
-      {catalogue.quote ? (
-        <section className="band-tight band-soft border-y border-[var(--line)]">
-          <div className="section-shell max-w-[62rem]">
-            <blockquote className="type-title text-[clamp(1.3rem,2.4vw,1.9rem)] leading-snug text-[var(--ink)]">
-              <EditableText value={catalogue.quote.text} path="catalogue.quote.text" multiline />
-            </blockquote>
-            {catalogue.quote.attribution ? (
-              <p className="type-meta mt-5 text-[var(--blue)]">
-                <EditableText
-                  value={catalogue.quote.attribution}
-                  path="catalogue.quote.attribution"
-                />
-              </p>
-            ) : null}
+                  {section.links.length ? (
+                    <div
+                      className={`mt-10 grid ${
+                        hasCards
+                          ? "gap-x-8 gap-y-14 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 xl:grid-cols-3 xl:gap-x-12"
+                          : "gap-5 sm:grid-cols-1"
+                      }`}
+                    >
+                      {section.links.map((link, index) =>
+                        hasCards && link.image ? (
+                          <OfferingCard
+                            key={link.href + link.title}
+                            link={link}
+                            index={index}
+                            sectionIndex={sectionIndex}
+                          />
+                        ) : (
+                          <DirectoryRow
+                            key={link.href + link.title}
+                            link={link}
+                            index={index}
+                            sectionIndex={sectionIndex}
+                          />
+                        ),
+                      )}
+                    </div>
+                  ) : null}
+                </section>
+              );
+            })}
           </div>
-        </section>
-      ) : null}
 
-      {/* Outcomes as a dense navy band */}
+          <div className="order-1 lg:order-2">
+            <CatalogueRail sections={navSections} currentSlug={category.slug} quote={catalogue.quote} />
+          </div>
+        </div>
+      </div>
+
       {category.outcomes.length ? (
         <section className="band band-navy">
           <div className="section-shell">
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
               <div>
                 <p className="type-eyebrow">What changes</p>
-                <h2 className="type-display mt-4 max-w-[15ch] text-[clamp(2rem,3.6vw,3rem)] text-white">
-                  Outcomes you can evidence.
+                <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(2rem,3.6vw,3rem)] text-white">
+                  {closingTitle}
                 </h2>
                 <div className="rule-red mt-6" />
               </div>
@@ -426,21 +494,16 @@ export function ServiceCataloguePage({
               ))}
             </ol>
 
-            <div className="mt-12 grid gap-8 border-t border-white/14 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-              <h2 className="type-display max-w-[16ch] text-[clamp(1.85rem,3.4vw,2.8rem)] text-white">
-                Tell us what your institution needs.
-              </h2>
-              <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-                <Link href="/contact" className="btn-primary w-full sm:w-auto">
-                  Start a conversation <ArrowIcon />
-                </Link>
-                <Link
-                  href="/services"
-                  className="btn-secondary w-full border-white text-white hover:bg-white hover:text-[var(--navy)] sm:w-auto"
-                >
-                  All services
-                </Link>
-              </div>
+            <div className="mt-12 flex flex-col gap-3 border-t border-white/14 pt-12 sm:flex-row lg:justify-end">
+              <Link href="/contact" className="btn-primary w-full sm:w-auto">
+                Start a conversation <ArrowIcon />
+              </Link>
+              <Link
+                href="/services"
+                className="btn-secondary w-full border-white text-white hover:bg-white hover:text-[var(--navy)] sm:w-auto"
+              >
+                All services
+              </Link>
             </div>
           </div>
         </section>

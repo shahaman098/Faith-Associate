@@ -45,7 +45,7 @@ export function RotatingHeroCopy({
       startTransition(() => {
         setActiveIndex((currentIndex) => (currentIndex + 1) % items.length);
       });
-    }, 5000);
+    }, 5500);
 
     return () => window.clearInterval(intervalId);
   }, [items.length, paused, prefersReducedMotion]);
@@ -54,10 +54,10 @@ export function RotatingHeroCopy({
   const isCentered = align === "center";
   const isImmersive = layout === "immersive";
   const wrapperClassName = isCentered
-    ? "mx-auto max-w-[700px] text-center pt-0"
+    ? "mx-auto max-w-[760px] text-center pt-0"
     : isImmersive
-      ? "mx-auto max-w-[700px] text-center pt-0 lg:mx-0 lg:text-left"
-      : "mx-auto max-w-[700px] text-center pt-10 sm:pt-12 lg:mx-0 lg:pt-24 lg:text-left";
+      ? "mx-auto max-w-[760px] text-center pt-0 lg:mx-0 lg:text-left"
+      : "mx-auto max-w-[760px] text-center pt-10 sm:pt-12 lg:mx-0 lg:pt-24 lg:text-left";
   const contentAlignClassName = isCentered
     ? "mx-auto"
     : isImmersive
@@ -68,40 +68,65 @@ export function RotatingHeroCopy({
     : isImmersive
       ? "justify-center lg:justify-start"
       : "justify-start";
-  const pauseAlignClassName = isCentered
-    ? "mx-auto"
-    : isImmersive
-      ? "mx-auto lg:mx-0"
-      : "mx-0";
 
   return (
     <div className={wrapperClassName}>
-      <p className="type-eyebrow text-[var(--blue-light)]">{activeItem.eyebrow}</p>
       <h1
-        className={`type-display mt-4 max-w-[14ch] text-[clamp(2.15rem,5.6vw,4.25rem)] text-white sm:mt-5 ${contentAlignClassName}`}
+        key={`title-${activeIndex}`}
+        className={`type-display max-w-[15ch] text-[clamp(2.25rem,5.5vw,4.5rem)] text-white ${contentAlignClassName} animate-in fade-in duration-500`}
       >
         {activeItem.title}
       </h1>
+
+      {/* Body Copy */}
       <p
-        className={`type-body mt-5 max-w-[28rem] text-[1rem] text-white/78 sm:mt-6 sm:text-[1.1rem] ${contentAlignClassName}`}
+        key={`body-${activeIndex}`}
+        className={`type-body mt-5 max-w-[32rem] text-[1.05rem] leading-relaxed text-slate-200/90 sm:mt-6 sm:text-[1.15rem] ${contentAlignClassName} animate-in fade-in duration-700`}
       >
         {activeItem.body}
       </p>
-      <a
-        href={activeItem.href}
-        className={`type-cta mt-8 inline-flex items-center gap-3 border-b border-white/40 pb-1 text-white transition duration-300 hover:border-[var(--blue-light)] hover:text-[var(--blue-light)] sm:mt-10 ${ctaAlignClassName}`}
-      >
-        {activeItem.ctaLabel}
-        <ArrowIcon />
-      </a>
-      {items.length > 1 && !prefersReducedMotion ? (
-        <button
-          type="button"
-          onClick={() => setPaused((isPaused) => !isPaused)}
-          className={`type-meta mt-6 block cursor-pointer text-white/40 transition duration-300 hover:text-white/70 ${pauseAlignClassName}`}
+
+      {/* Dual CTA Group */}
+      <div className={`mt-8 flex flex-wrap items-center gap-4 sm:mt-10 ${ctaAlignClassName}`}>
+        <a
+          href={activeItem.href}
+          className="btn-primary shadow-[0_4px_20px_rgba(244,63,94,0.4)]"
         >
-          {paused ? "Resume" : "Pause"}
-        </button>
+          {activeItem.ctaLabel}
+          <ArrowIcon />
+        </a>
+        <a
+          href="/services"
+          className="btn-secondary border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white"
+        >
+          Explore all services
+        </a>
+      </div>
+
+      {/* Slide Navigation Dots */}
+      {items.length > 1 && !prefersReducedMotion ? (
+        <div className={`mt-8 flex items-center gap-2.5 ${ctaAlignClassName}`}>
+          {items.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Go to slide ${idx + 1}`}
+              onClick={() => setActiveIndex(idx)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                idx === activeIndex
+                  ? "w-8 bg-[var(--cyan)] shadow-[0_0_8px_rgba(6,182,212,0.8)]"
+                  : "w-2 bg-white/30 hover:bg-white/60"
+              }`}
+            />
+          ))}
+          <button
+            type="button"
+            onClick={() => setPaused((isPaused) => !isPaused)}
+            className="ml-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/50 transition hover:text-white/90"
+          >
+            {paused ? "Resume" : "Pause"}
+          </button>
+        </div>
       ) : null}
     </div>
   );

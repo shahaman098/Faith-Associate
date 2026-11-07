@@ -49,8 +49,8 @@ export function SectionNav({ sections }: { sections: SectionNavItem[] }) {
             aria-current={activeId === section.id ? "true" : undefined}
             className={`type-meta whitespace-nowrap border-b-2 px-3 py-3 transition ${
               activeId === section.id
-                ? "border-[var(--red)] text-[var(--ink)]"
-                : "border-transparent text-[var(--muted)] hover:border-[var(--line)] hover:text-[var(--blue)]"
+                ? "border-[var(--blue)] text-[var(--blue)]"
+                : "border-transparent text-[var(--muted)] hover:border-[var(--line)] hover:text-[var(--ink)]"
             }`}
           >
             {section.title}

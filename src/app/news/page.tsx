@@ -43,15 +43,15 @@ export default async function NewsPage() {
         secondaryLabel="Browse updates"
         secondaryHref="#updates"
       />
-      <section className="band-tight band-soft">
+      <section className="py-14 sm:py-16 bg-slate-50 border-b border-slate-200/80">
         <div className="section-shell grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-16">
           <div>
-            <h2 className="type-display max-w-[16ch] text-[clamp(1.85rem,3.4vw,2.8rem)] text-[var(--ink)]">
+            <h2 className="type-display max-w-[16ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
               Programme updates, partnerships and announcements.
             </h2>
-            <div className="rule-red mt-6" />
+            <div className="rule-red mt-5" />
           </div>
-          <p className="type-body max-w-[40rem] text-[1.02rem] text-[var(--muted)] lg:text-[1.1rem]">
+          <p className="type-body max-w-[40rem] text-[1.05rem] leading-relaxed text-slate-600 lg:text-[1.125rem]">
             News from across the Faith Associates programme — training delivery, standards work,
             partnerships and the events that bring institutions together. For dated listings see the
             <Link href="/events" className="ml-1 font-semibold text-[var(--blue)] underline underline-offset-4">
@@ -62,44 +62,46 @@ export default async function NewsPage() {
         </div>
       </section>
 
-      <section id="updates" className="band band-white scroll-mt-24">
+      <section id="updates" className="py-16 sm:py-20 bg-white scroll-mt-24">
         <div className="section-shell">
-          <div className="grid gap-px bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item, index) => (
-              <article key={item.slug} className="group relative flex flex-col bg-white">
-                <div className="media-frame relative aspect-[4/3] w-full overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="media-zoom object-cover"
-                  />
-                  <span className="absolute left-0 top-0 flex size-12 items-center justify-center bg-[var(--navy)] text-[13px] font-semibold tracking-[0.08em] text-white sm:size-14">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="type-meta text-[var(--blue)]">
-                      {item.category} / {item.date}
-                    </p>
-                    <h2 className="type-title mt-3 text-[1.25rem] text-[var(--ink)] transition duration-300 group-hover:text-[var(--blue)]">
+              <article key={item.slug} className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[var(--blue)]/40 hover:shadow-xl">
+                <div>
+                  <div className="media-frame relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="media-zoom object-cover"
+                    />
+                    <span className="absolute left-3 top-3 flex items-center justify-center rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col pt-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[var(--blue-subtle)] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--blue)]">
+                        {item.category}
+                      </span>
+                      <span className="text-xs font-medium text-slate-400">{item.date}</span>
+                    </div>
+                    <h2 className="type-title mt-3 text-[1.25rem] text-[var(--ink)] transition duration-200 group-hover:text-[var(--blue)] sm:text-[1.35rem]">
                       <Link href={`/news/${item.slug}`}>
                         <span className="absolute inset-0" aria-hidden="true" />
                         {item.title}
                       </Link>
                     </h2>
-                    <p className="type-body mt-3 line-clamp-2 text-[0.95rem] text-[var(--muted)]">
+                    <p className="type-body mt-2.5 line-clamp-2 text-[0.95rem] leading-relaxed text-slate-500">
                       {item.summary}
                     </p>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="mt-6 inline-flex size-11 items-center justify-center bg-[var(--soft)] text-[var(--blue)] transition group-hover:bg-[var(--red)] group-hover:text-white"
-                  >
-                    <ArrowIcon />
-                  </span>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+                  <span>Read update</span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </div>
               </article>
             ))}

@@ -63,18 +63,18 @@ export default async function InternationalPage() {
         secondaryHref="#regions"
       />
 
-      <section className="band-tight band-soft border-b border-[var(--line)]">
+      <section className="py-14 sm:py-16 bg-slate-50 border-b border-slate-200/80">
         <div className="section-shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
           <div>
-            <p className="type-eyebrow text-[var(--blue)]">
+            <span className="type-eyebrow text-[var(--blue)]">
               <EditableText value="Global portfolio" path="introEyebrow" />
-            </p>
-            <h2 className="type-display mt-4 text-[clamp(1.85rem,3.6vw,2.75rem)] text-[var(--ink)]">
+            </span>
+            <h2 className="type-display mt-4 text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
               <EditableText value={internationalBlocks?.introTitle ?? "International reach, grounded local relationships."} path="introTitle" />
             </h2>
-            <div className="rule-red mt-6" />
+            <div className="rule-red mt-5" />
           </div>
-          <div className="space-y-5 text-[1.05rem] leading-8 text-[var(--muted)]">
+          <div className="space-y-4 text-[1.05rem] leading-relaxed text-slate-600">
             <p>
               <EditableText
                 value={internationalBlocks?.intro?.[0] ?? "Faith Associates collaborates with communities and international organisations across Europe, the Middle East, Africa, North America, Australia and the UK."}
@@ -95,38 +95,43 @@ export default async function InternationalPage() {
 
       <InternationalPresenceSection regions={visibleRegions} />
 
-      <section className="band band-navy">
+      <section className="relative isolate overflow-hidden bg-[#070d18] py-16 sm:py-20 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(29,99,237,0.2)_0%,transparent_70%)] blur-3xl"
+        />
+
         <div className="section-shell grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20">
           <div>
-            <p className="type-eyebrow">
+            <span className="type-eyebrow text-cyan-300">
               <EditableText value={internationalBlocks?.cta?.eyebrow ?? "Work with us"} path="cta.eyebrow" />
-            </p>
-            <h2 className="type-display mt-5 max-w-[14ch] text-[clamp(1.85rem,3.6vw,2.75rem)]">
+            </span>
+            <h2 className="type-display mt-4 max-w-[15ch] text-[clamp(2.15rem,4vw,3.35rem)] text-white">
               <EditableText value={internationalBlocks?.cta?.title ?? "Bring community insight into international action."} path="cta.title" />
             </h2>
-            <div className="rule-red mt-6" />
-            <div className="mt-10 grid gap-px bg-white/14 sm:grid-cols-3">
+            <div className="rule-red mt-5" />
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 { value: "5000+", label: "Mosques supported" },
                 { value: "3467+", label: "Madrassahs engaged" },
                 { value: "20+", label: "Years of impact" },
               ].map((stat) => (
-                <div key={stat.label} className="bg-[var(--navy)] px-2 py-5 sm:px-5">
-                  <p className="stat-figure text-[clamp(1.7rem,2.8vw,2.6rem)] text-white">{stat.value}</p>
-                  <p className="type-meta mt-2 text-[10px] leading-tight sm:text-[11px]">{stat.label}</p>
+                <div key={stat.label} className="rounded-2xl border border-white/12 bg-white/5 p-4 text-center backdrop-blur-md">
+                  <p className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-extrabold tracking-tight text-white whitespace-nowrap leading-none">{stat.value}</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-cyan-300 mt-2">{stat.label}</p>
                 </div>
               ))}
             </div>
           </div>
           <div>
-            <p className="type-body text-[1.05rem]">
+            <p className="type-body text-[1.05rem] leading-relaxed text-slate-300">
               <EditableText
                 value={internationalBlocks?.cta?.body ?? "We support research, training, network development and programme delivery with public bodies, international organisations and civil-society partners."}
                 path="cta.body"
                 multiline
               />
             </p>
-            <Link href={ctaHref} className="btn-primary mt-8 w-full sm:w-auto">
+            <Link href={ctaHref} className="btn-primary mt-8">
               <EditableText value={internationalBlocks?.cta?.label ?? "Start a conversation"} path="cta.label" />
             </Link>
           </div>

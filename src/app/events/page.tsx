@@ -51,31 +51,31 @@ export default async function EventsPage() {
         secondaryLabel="See the programme"
         secondaryHref="#events"
       />
-      <section id="events" className="band band-white scroll-mt-24">
+      <section id="events" className="py-16 sm:py-20 bg-slate-50/50 scroll-mt-24">
         <div className="section-shell">
           <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-16">
             <div>
-              <p className="type-eyebrow text-[var(--blue)]">
+              <span className="type-eyebrow text-[var(--blue)]">
                 <EditableText value="Event schedule" path="eventsLabel" />
-              </p>
-              <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(1.85rem,3.4vw,2.8rem)] text-[var(--ink)]">
+              </span>
+              <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
                 What is coming up.
               </h2>
-              <div className="rule-red mt-6" />
+              <div className="rule-red mt-5" />
             </div>
-            <p className="type-body max-w-[40rem] text-[1.02rem] text-[var(--muted)] lg:text-[1.1rem]">
+            <p className="type-body max-w-[40rem] text-[1.05rem] leading-relaxed text-slate-600 lg:text-[1.125rem]">
               Conferences, briefings and convenings that bring mosque leaders, teachers, statutory
               partners and specialists into the same room to work on live operational problems.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-px bg-[var(--line)]">
+          <div className="mt-12 space-y-6">
             {events.map((event, index) => (
               <article
                 key={event.slug}
-                className="group relative grid gap-8 bg-white p-6 md:grid-cols-[0.85fr_1.15fr] md:p-8 lg:gap-12"
+                className="group relative grid gap-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--blue)]/40 hover:shadow-xl md:grid-cols-[0.8fr_1.2fr] md:p-8 lg:gap-12 lg:items-center"
               >
-                <div className="media-frame relative aspect-[1.08/1] w-full overflow-hidden">
+                <div className="media-frame relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
                   <Image
                     src={event.posterImage}
                     alt={event.posterAlt}
@@ -83,39 +83,40 @@ export default async function EventsPage() {
                     sizes="(max-width: 768px) 100vw, 40vw"
                     className="media-zoom object-cover"
                   />
-                  <span className="absolute left-0 top-0 flex size-12 items-center justify-center bg-[var(--navy)] text-[13px] font-semibold tracking-[0.08em] text-white sm:size-14">
+                  <span className="absolute left-3 top-3 flex items-center justify-center rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 
                 <div className="flex flex-col justify-center">
-                  <div className="flex items-center gap-4">
-                    <span className="icon-tile">
+                  <div className="flex items-center gap-3">
+                    <span className="icon-tile icon-tile-sm rounded-xl">
                       <CalendarIcon />
                     </span>
-                    <p className="type-meta text-[var(--blue)]">
+                    <span className="rounded-full bg-[var(--blue-subtle)] px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
                       {event.category} / {event.date}
-                    </p>
+                    </span>
                   </div>
-                  <h3 className="type-title mt-5 text-[1.6rem] text-[var(--ink)] transition duration-300 group-hover:text-[var(--blue)] sm:text-[2rem]">
+                  <h3 className="type-title mt-4 text-[1.5rem] text-[var(--ink)] transition duration-200 group-hover:text-[var(--blue)] sm:text-[1.85rem]">
                     <Link href={`/events/${event.slug}`}>
                       <span className="absolute inset-0" aria-hidden="true" />
                       {event.title}
                     </Link>
                   </h3>
-                  <p className="type-body mt-4 max-w-[42rem] text-[1rem] text-[var(--muted)]">
+                  <p className="type-body mt-3 max-w-[42rem] text-[0.98rem] leading-relaxed text-slate-500">
                     {event.cardSummary}
                   </p>
 
-                  <div className="chip-row mt-7">
-                    <span className="chip">{event.location}</span>
-                    <span className="chip">{event.time}</span>
-                    <span className="chip chip--accent">Registration open</span>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">{event.location}</span>
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">{event.time}</span>
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Registration open</span>
                   </div>
 
-                  <span className="type-cta relative z-10 mt-8 inline-flex items-center gap-2 text-[var(--blue)]">
-                    View the event <ArrowIcon />
-                  </span>
+                  <div className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+                    <span>View event details</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </div>
                 </div>
               </article>
             ))}

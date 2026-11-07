@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactForm } from "./components/ContactForm";
 import { FeaturedPublications } from "./components/FeaturedPublications";
 import { GuidedSupportSection } from "./components/GuidedSupportSection";
+import { HackathonBanner } from "./components/HackathonBanner";
 import { NewsUpdatesCarousel } from "./components/NewsUpdatesCarousel";
 import { RotatingHeroCopy } from "./components/RotatingHeroCopy";
 import { ServicesCarousel, type ServiceSlide } from "./components/ServicesCarousel";
@@ -11,7 +12,7 @@ import { SiteHeader } from "./components/SiteHeader";
 import { WhatWeDoCarousel, type CapabilityItem } from "./components/WhatWeDoCarousel";
 import { WhoWeAreSection } from "./components/WhoWeAreSection";
 import { CmsPage } from "./components/cms/CmsPage";
-import { ArrowIcon } from "./components/icons";
+import { ArrowDownIcon, ArrowIcon } from "./components/icons";
 import { EditableHeroMedia } from "./components/cms/EditableHeroMedia";
 import { EditableText } from "./components/cms/EditableText";
 import type { HomeBlocks } from "@/lib/cms/types";
@@ -52,7 +53,7 @@ export default async function Home() {
               {cmsHeroStories.map((story) => (
                 <Link
                   key={story.label}
-                  href={story.href}
+                  href={story.href || "/services"}
                   className={`group type-title border-t pt-3 text-sm transition duration-300 hover:text-white sm:text-[0.95rem] ${
                     story.active
                       ? "border-[var(--blue-light)] text-white"
@@ -65,97 +66,83 @@ export default async function Home() {
             </div>
             <div className="hidden items-center gap-3 text-sm text-white/60 lg:flex">
               <span className="type-meta tracking-[0.18em] text-white/45">Scroll</span>
-              <span aria-hidden="true" className="text-white/45">↓</span>
+              <ArrowDownIcon className="size-3.5 text-white/45" />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="international" className="band band-white">
+      {/* Client & Partner Trust Marquee */}
+      <section className="relative border-y border-slate-200/80 bg-slate-50 py-7 overflow-hidden">
+        <div className="section-shell mb-3 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+            Trusted by global institutions, city councils &amp; 5,000+ places of worship
+          </p>
+        </div>
+        <div className="relative flex overflow-x-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="animate-marquee flex items-center gap-12 sm:gap-16 py-2">
+            {[
+              { src: "/assets/clients/united-nations.jpg", alt: "United Nations" },
+              { src: "/assets/clients/undp.png", alt: "United Nations Development Programme" },
+              { src: "/assets/clients/google-org.jpg", alt: "Google.org" },
+              { src: "/assets/clients/facebook-meta.jpg", alt: "Facebook / Meta" },
+              { src: "/assets/clients/muslim-peace-forum.jpg", alt: "Muslim Peace Forum" },
+              { src: "/assets/clients/lancashire-council-of-mosques.jpg", alt: "Lancashire Council of Mosques" },
+              { src: "/assets/clients/bradford-council-for-mosques.jpg", alt: "Bradford Council for Mosques" },
+              { src: "/assets/clients/islamic-relief.jpg", alt: "Islamic Relief" },
+              { src: "/assets/clients/united-nations.jpg", alt: "United Nations" },
+              { src: "/assets/clients/undp.png", alt: "United Nations Development Programme" },
+              { src: "/assets/clients/google-org.jpg", alt: "Google.org" },
+              { src: "/assets/clients/facebook-meta.jpg", alt: "Facebook / Meta" },
+              { src: "/assets/clients/muslim-peace-forum.jpg", alt: "Muslim Peace Forum" },
+              { src: "/assets/clients/lancashire-council-of-mosques.jpg", alt: "Lancashire Council of Mosques" },
+              { src: "/assets/clients/bradford-council-for-mosques.jpg", alt: "Bradford Council for Mosques" },
+              { src: "/assets/clients/islamic-relief.jpg", alt: "Islamic Relief" },
+            ].map((logo, idx) => (
+              <div key={idx} className="flex shrink-0 items-center justify-center grayscale opacity-60 transition duration-300 hover:grayscale-0 hover:opacity-100">
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={140}
+                  height={60}
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HackathonBanner />
+
+      <section id="what-we-do" className="py-20 lg:py-24 bg-white border-b border-slate-200/80">
         <div className="section-shell">
-          <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-16">
-            <div>
-              <p className="type-eyebrow text-[var(--blue)]">What we do</p>
-              <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="type-eyebrow text-[var(--blue)]">
+                Core Capabilities
+              </span>
+              <h2 className="type-display mt-4 text-[clamp(2.15rem,4vw,3.35rem)] text-[var(--ink)]">
                 <EditableText value={blocks.whatWeDo.title} path="whatWeDo.title" />
               </h2>
-              <div className="rule-red mt-6" />
+              <div className="rule-red mt-5" />
             </div>
-            <p className="type-body max-w-[40rem] text-[1.02rem] text-[var(--muted)] lg:text-[1.12rem]">
-              <EditableText value={blocks.whatWeDo.body} path="whatWeDo.body" multiline />
-            </p>
+            <div className="max-w-md">
+              <p className="type-body text-[1.05rem] leading-relaxed text-slate-600">
+                <EditableText value={blocks.whatWeDo.body} path="whatWeDo.body" multiline />
+              </p>
+              <div className="mt-4">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--blue)] hover:text-blue-700 transition duration-200"
+                >
+                  <span>Browse full service directory</span>
+                  <span>→</span>
+                </Link>
+              </div>
+            </div>
           </div>
           <WhatWeDoCarousel items={cmsCapabilities} />
-        </div>
-      </section>
-
-      <section className="bg-[#020b19] py-10 text-white sm:py-12 lg:py-14">
-        <div className="section-shell">
-          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
-            <div>
-              <p className="type-eyebrow text-[#00d1c2]">Interest registration open</p>
-              <h2 className="type-display mt-3 max-w-2xl text-[clamp(2.25rem,4vw,3.625rem)] uppercase text-white">
-                Mosque &amp; Madrassah Hackathon
-              </h2>
-              <p className="type-body mt-5 max-w-2xl text-[1.05rem] text-white/85">
-                A three-day build bringing teams together to shape practical digital tools for mosques, madrassahs,
-                Islamic charities, scholars, and community institutions.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <span className="border border-[#00d1c2]/60 bg-[#00d1c2]/10 px-3 py-2 text-sm font-bold uppercase">
-                  27-29 November
-                </span>
-                <span className="border border-[#00d1c2]/60 bg-[#00d1c2]/10 px-3 py-2 text-sm font-bold uppercase">
-                  London
-                </span>
-              </div>
-              <ul className="mt-6 grid gap-2.5 text-[0.95rem] text-white/85">
-                <li className="border-l-[3px] border-[#00d1c2] pl-3">
-                  <strong className="text-white">Day 1:</strong> Kickoff
-                </li>
-                <li className="border-l-[3px] border-[#00d1c2] pl-3">
-                  <strong className="text-white">Day 2:</strong> Build &amp; Mentor Sessions
-                </li>
-                <li className="border-l-[3px] border-[#00d1c2] pl-3">
-                  <strong className="text-white">Day 3:</strong> Demo Day &amp; Awards
-                </li>
-              </ul>
-              <div className="mt-7 flex flex-wrap items-center gap-4">
-                <a
-                  href="https://luma.com/bgovi683"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center bg-[#00d1c2] px-5 py-3 text-sm font-bold uppercase text-[#001423] transition duration-300 hover:bg-white"
-                >
-                  Register interest
-                </a>
-                <a
-                  href="https://mosqueexpo.com/hackathon/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="type-cta text-white underline underline-offset-4 transition duration-300 hover:text-[#00d1c2]"
-                >
-                  View hackathon page
-                </a>
-              </div>
-            </div>
-
-            <a
-              href="https://luma.com/bgovi683"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Register interest for Mosque and Madrassah Hackathon"
-              className="block border border-white/20 bg-white/5 p-2.5 transition duration-300 hover:border-[#00d1c2]"
-            >
-              <Image
-                src="/assets/mosque-madrassah-hackathon-official-banner.png"
-                alt="Mosque and Madrassah Hackathon official banner, 27 to 29 November in London"
-                width={560}
-                height={560}
-                className="h-auto w-full"
-              />
-            </a>
-          </div>
         </div>
       </section>
 
@@ -163,23 +150,32 @@ export default async function Home() {
 
       <WhoWeAreSection content={blocks.whoWeAre} />
 
-      <section id="services" className="band band-white band-rule">
+      <section id="services" className="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/80">
         <div className="section-shell">
-          <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-16">
-            <div>
-              <p className="type-eyebrow text-[var(--blue)]">Key strategic services</p>
-              <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="type-eyebrow text-[var(--blue)]">
+                <span className="size-2 rounded-full bg-[var(--blue)]" />
+                <EditableText value={blocks.servicesCarousel.eyebrow ?? "Key strategic services"} path="servicesCarousel.eyebrow" />
+              </span>
+              <h2 className="type-display mt-4 text-[clamp(2.15rem,4vw,3.35rem)] text-[var(--ink)]">
                 <EditableText value={blocks.servicesCarousel.title} path="servicesCarousel.title" />
               </h2>
-              <div className="rule-red mt-6" />
+              <div className="rule-red mt-5" />
             </div>
-            <div className="max-w-[40rem]">
-              <p className="type-body text-[1.02rem] text-[var(--muted)] lg:text-[1.12rem]">
+            <div className="max-w-md">
+              <p className="type-body text-[1.05rem] leading-relaxed text-slate-600">
                 <EditableText value={blocks.servicesCarousel.body} path="servicesCarousel.body" multiline />
               </p>
-              <Link href="/services" className="btn-primary mt-6 w-full sm:w-auto">
-                Browse all services <ArrowIcon />
-              </Link>
+              <div className="mt-4">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--blue)] hover:text-blue-700 transition duration-200"
+                >
+                  <span>Browse all services</span>
+                  <span>→</span>
+                </Link>
+              </div>
             </div>
           </div>
           <ServicesCarousel items={cmsServices} />
@@ -188,17 +184,15 @@ export default async function Home() {
 
       <section id="projects" className="band band-soft scroll-mt-8">
         <div className="section-shell">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-            <div>
-              <p className="type-eyebrow text-[var(--blue)]">News &amp; events</p>
-              <h2 className="type-display mt-4 max-w-[18ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
-                <EditableText value={blocks.newsCarousel.title} path="newsCarousel.title" />
-              </h2>
-              <div className="rule-red mt-6" />
-            </div>
+          <div className="flex flex-col items-center text-center">
+            <p className="type-eyebrow text-[var(--blue)]">News &amp; events</p>
+            <h2 className="type-display mt-4 max-w-[18ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
+              <EditableText value={blocks.newsCarousel.title} path="newsCarousel.title" />
+            </h2>
+            <div className="rule-red mx-auto mt-6" />
             <Link
               href="/news"
-              className="type-cta inline-flex shrink-0 items-center gap-2 text-[var(--blue)] transition duration-300 hover:text-[var(--blue-dark)]"
+              className="type-cta mt-6 inline-flex items-center gap-2 text-[var(--blue)] transition duration-300 hover:text-[var(--blue-dark)]"
             >
               View all news <ArrowIcon />
             </Link>
@@ -261,7 +255,7 @@ export default async function Home() {
                   Tell us about your institution
                 </p>
               </div>
-              <div className="panel-frame__body bg-white text-[var(--ink)]">
+              <div className="panel-frame__body bg-white p-0 text-[var(--ink)]">
                 <ContactForm />
               </div>
             </div>

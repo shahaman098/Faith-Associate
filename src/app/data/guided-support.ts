@@ -1,12 +1,10 @@
 import type { HomeBlocks } from "@/lib/cms/types";
 
 /**
- * Single source for the homepage guided-support boxes.
+ * Single source for the homepage guided-support topics.
  * Imported by both `GuidedSupportSection` and the CMS seed so the two cannot drift.
  *
- * Every box links straight to its destination page — the client review asked for no
- * refine or email step in front of navigation. Where a topic spans more than one page,
- * the extra routes render on the card as direct links too.
+ * Each pill links straight to its primary page — no refine step and no email gate.
  */
 export const guidedSupportTopics: HomeBlocks["guidedSupport"]["topics"] = [
   {
@@ -102,7 +100,7 @@ export const guidedSupportTopics: HomeBlocks["guidedSupport"]["topics"] = [
 
 export const guidedSupportContent: HomeBlocks["guidedSupport"] = {
   image: "/assets/real/guided-support-training.jpg",
-  title: "Tell us what you need. We will take you straight there.",
-  body: "Every route below opens the service page it names — no forms and no questions in the way.",
+  title: "Which service do you require?",
+  body: "Choose the area you need and we will take you straight to the right page.",
   topics: guidedSupportTopics,
 };

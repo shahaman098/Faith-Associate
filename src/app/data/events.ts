@@ -32,9 +32,9 @@ export const eventPages: EventPageData[] = [
     location: "Birmingham",
     time: "10:00 AM - 4:00 PM",
     heroImage:
-      "https://faithassociates.co.uk/wp-content/uploads/2026/07/national-emergency-conference-2026-1110x550.png",
+      "https://www.faithassociates.co.uk/wp-content/uploads/2026/07/national-emergency-conference-2026-1110x550.png",
     posterImage:
-      "https://faithassociates.co.uk/wp-content/uploads/2026/07/national-emergency-conference-2026.png",
+      "https://www.faithassociates.co.uk/wp-content/uploads/2026/07/national-emergency-conference-2026.png",
     posterAlt: "Emergency National Conference UK Mosque and Madrassah Security poster",
     registrationUrl:
       "https://www.eventbrite.co.uk/e/national-emergency-conference-uk-mosque-safety-and-security-tickets-1992844342073?aff=oddtdtcreator",

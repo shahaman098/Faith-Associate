@@ -102,28 +102,38 @@ export default async function PrivacyPage() {
         summary={hero?.summary ?? "How Faith Associates collects, uses and protects personal information."}
         image={hero?.image ?? "/assets/real/about-fa-training-room.png"}
       />
-      <section className="band band-white">
+      <section className="py-16 sm:py-20 bg-slate-50/50">
         <div className="section-shell max-w-4xl">
-          <p className="type-body text-sm text-[var(--muted)]">
-            Last reviewed: <EditableText value={legalBlocks?.lastReviewed ?? "16 July 2026."} path="lastReviewed" />
-          </p>
-          <div className="mt-10 border-t border-[var(--line)]">
-            {visibleSections.map((section, index) => (
-              <section
-                key={`${section.title}-${index}`}
-                className="grid gap-4 border-b border-[var(--line)] py-8 sm:grid-cols-[0.14fr_0.86fr] sm:gap-8"
-              >
-                <p className="index-number index-number--quiet" aria-hidden="true">0{index + 1}</p>
-                <div>
-                  <h2 className="type-title text-[1.35rem] text-[var(--ink)]">
-                    <EditableText value={section.title} path={section.titlePath} />
-                  </h2>
-                  <p className="type-body mt-4 text-[var(--muted)]">
-                    <EditableText value={section.body} path={section.bodyPath} multiline />
-                  </p>
-                </div>
-              </section>
-            ))}
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-8 sm:p-12 shadow-sm">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-6">
+              <span className="type-eyebrow text-[var(--blue)]">
+                Compliance &amp; Governance
+              </span>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Last reviewed: <EditableText value={legalBlocks?.lastReviewed ?? "16 July 2026."} path="lastReviewed" />
+              </p>
+            </div>
+
+            <div className="mt-8 divide-y divide-slate-100">
+              {visibleSections.map((section, index) => (
+                <section
+                  key={`${section.title}-${index}`}
+                  className="grid gap-4 py-8 sm:grid-cols-[0.1fr_0.9fr] sm:gap-6"
+                >
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--blue-subtle)] text-xs font-bold text-[var(--blue)]" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h2 className="type-title text-[1.25rem] text-slate-900">
+                      <EditableText value={section.title} path={section.titlePath} />
+                    </h2>
+                    <p className="type-body mt-3 text-[1rem] leading-relaxed text-slate-600">
+                      <EditableText value={section.body} path={section.bodyPath} multiline />
+                    </p>
+                  </div>
+                </section>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -700,8 +700,6 @@ const serviceZohoForms: Record<string, string> = {
     "https://forms.zohopublic.eu/info157/form/BookingFormFirstAidTraining/formperma/A4Sr3Ez867xmadLgefPPch2E69Ir6EjEU9mb9Sd8tWI",
   "covid-19-risk-assessment-training-for-mosques-and-madrassahs":
     "https://forms.zohopublic.eu/info157/form/OrderForm/formperma/VNfwTKseXPdj10-i0H2GrEfIHUE4_IjKKcZr_4lEgiU",
-  "protect-duty-and-martyns-law-training":
-    "https://forms.zohopublic.eu/info157/form/OrderForm/formperma/VNfwTKseXPdj10-i0H2GrEfIHUE4_IjKKcZr_4lEgiU",
   "mosque-security-risk-assessment":
     "https://forms.zohopublic.eu/info157/form/OrderForm/formperma/VNfwTKseXPdj10-i0H2GrEfIHUE4_IjKKcZr_4lEgiU",
   "mosque-security-training":
@@ -858,7 +856,7 @@ export const serviceCatalogues: ServiceCatalogue[] = [
       "We offer a range of safeguarding training courses that can be tailored to your organisation’s specific needs. If you cannot find what you need, contact us to discuss requirements.",
     ],
     policyHref:
-      "https://www.faithassociates.co.uk/wp-content/uploads/2022/12/FA-CIC-F8_PP1_001-Child-Protection-Policy-2022.pdf",
+      "/wp-content/uploads/2022/12/FA-CIC-F8_PP1_001-Child-Protection-Policy-2022.pdf",
     policyLabel: "Our safeguarding policy",
     sections: [
       {

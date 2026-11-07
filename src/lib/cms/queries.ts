@@ -7,6 +7,11 @@ import type {
   SiteSettingsData,
 } from "./types";
 
+const CMS_FETCH_TIMEOUT_MS = 2000;
+const CMS_SKIP_MS = 60_000;
+
+let skipRemoteUntil = 0;
+
 function isConfigured() {
   return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -14,19 +19,59 @@ function isConfigured() {
   );
 }
 
+function shouldUseRemote() {
+  return isConfigured() && Date.now() >= skipRemoteUntil;
+}
+
+function markRemoteUnreachable() {
+  skipRemoteUntil = Date.now() + CMS_SKIP_MS;
+}
+
+function timedFetch(input: RequestInfo | URL, init?: RequestInit) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CMS_FETCH_TIMEOUT_MS);
+  const userSignal = init?.signal;
+
+  if (userSignal) {
+    if (userSignal.aborted) controller.abort();
+    else userSignal.addEventListener("abort", () => controller.abort(), { once: true });
+  }
+
+  return fetch(input, { ...init, signal: controller.signal }).finally(() => {
+    clearTimeout(timeout);
+  });
+}
+
 function publicClient() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: timedFetch },
+    },
   );
+}
+
+async function withRemoteFallback<T>(remote: () => Promise<T>, fallback: T): Promise<T> {
+  if (!shouldUseRemote()) return fallback;
+  try {
+    return await Promise.race([
+      remote(),
+      new Promise<T>((_, reject) => {
+        setTimeout(() => reject(new Error("cms-timeout")), CMS_FETCH_TIMEOUT_MS);
+      }),
+    ]);
+  } catch {
+    markRemoteUnreachable();
+    return fallback;
+  }
 }
 
 export async function getSiteSettings(opts?: {
   preferDraft?: boolean;
 }): Promise<SiteSettingsData> {
-  if (!isConfigured()) return localSeed.settings;
-  try {
+  return withRemoteFallback(async () => {
     const { data, error } = await publicClient()
       .from("site_settings")
       .select("data, draft_data")
@@ -37,9 +82,7 @@ export async function getSiteSettings(opts?: {
       return data.draft_data as SiteSettingsData;
     }
     return (data.data as SiteSettingsData) ?? localSeed.settings;
-  } catch {
-    return localSeed.settings;
-  }
+  }, localSeed.settings);
 }
 
 export async function getPage(
@@ -47,41 +90,30 @@ export async function getPage(
   opts?: { preferDraft?: boolean },
 ): Promise<{ path: string; title?: string; blocks: Record<string, unknown> } | null> {
   const fallback = localSeed.pages.find((p) => p.path === path) ?? null;
-  if (!isConfigured()) {
-    return fallback
-      ? { path: fallback.path, title: fallback.title, blocks: fallback.blocks }
-      : null;
-  }
-  try {
+  const fallbackPage = fallback
+    ? { path: fallback.path, title: fallback.title, blocks: fallback.blocks }
+    : null;
+
+  return withRemoteFallback(async () => {
     const query = publicClient()
       .from("pages")
       .select("path, title, blocks, draft_blocks, status")
       .eq("path", path);
     if (!opts?.preferDraft) query.eq("status", "published");
     const { data, error } = await query.maybeSingle();
-    if (error || !data) {
-      return fallback
-        ? { path: fallback.path, title: fallback.title, blocks: fallback.blocks }
-        : null;
-    }
+    if (error || !data) return fallbackPage;
     const blocks =
       opts?.preferDraft && data.draft_blocks
         ? (data.draft_blocks as Record<string, unknown>)
         : (data.blocks as Record<string, unknown>);
     return { path: data.path, title: data.title ?? undefined, blocks };
-  } catch {
-    return fallback
-      ? { path: fallback.path, title: fallback.title, blocks: fallback.blocks }
-      : null;
-  }
+  }, fallbackPage);
 }
 
 export async function getPages(opts?: { preferDraft?: boolean }): Promise<PageRecord[]> {
   const fallback = localSeed.pages;
 
-  if (!isConfigured()) return fallback;
-
-  try {
+  return withRemoteFallback(async () => {
     const query = publicClient()
       .from("pages")
       .select("path, title, blocks, draft_blocks, status")
@@ -105,9 +137,7 @@ export async function getPages(opts?: { preferDraft?: boolean }): Promise<PageRe
       });
     });
     return Array.from(merged.values()).sort((a, b) => a.path.localeCompare(b.path));
-  } catch {
-    return fallback;
-  }
+  }, fallback);
 }
 
 export async function getHomeBlocks(opts?: {
@@ -127,9 +157,7 @@ export async function getEntries(
     .filter((e) => e.type === type)
     .sort((a, b) => a.sort_order - b.sort_order);
 
-  if (!isConfigured()) return fallback;
-
-  try {
+  return withRemoteFallback(async () => {
     const query = publicClient()
       .from("entries")
       .select("type, slug, data, draft_data, sort_order, status")
@@ -154,9 +182,7 @@ export async function getEntries(
       });
     });
     return Array.from(merged.values()).sort((a, b) => a.sort_order - b.sort_order);
-  } catch {
-    return fallback;
-  }
+  }, fallback);
 }
 
 export async function getEntry(
@@ -166,8 +192,8 @@ export async function getEntry(
 ): Promise<EntryRecord | null> {
   const fallback =
     localSeed.entries.find((e) => e.type === type && e.slug === slug) ?? null;
-  if (!isConfigured()) return fallback;
-  try {
+
+  return withRemoteFallback(async () => {
     const query = publicClient()
       .from("entries")
       .select("type, slug, data, draft_data, sort_order, status")
@@ -186,9 +212,7 @@ export async function getEntry(
       sort_order: data.sort_order,
       status: data.status as EntryRecord["status"],
     };
-  } catch {
-    return fallback;
-  }
+  }, fallback);
 }
 
 export async function getEditorialEntry(

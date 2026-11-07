@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
+import Link from "next/link";
 import { EditableText } from "./cms/EditableText";
 import { useEdit } from "./cms/EditProvider";
 import { capabilityIcons } from "./icons";
@@ -13,6 +13,13 @@ export type CapabilityItem = {
 
 type WhatWeDoCarouselProps = {
   items: CapabilityItem[];
+};
+
+const capabilityLinks: Record<CapabilityItem["icon"], string> = {
+  institution: "/services/mosque-services",
+  security: "/services/safety",
+  cohesion: "/sport",
+  networks: "/international",
 };
 
 const capabilityIconOptions: Array<{ value: CapabilityItem["icon"]; label: string }> = [
@@ -28,168 +35,73 @@ function isCapabilityIcon(value: unknown): value is CapabilityItem["icon"] {
 
 function CapabilityIcon({ type }: { type: CapabilityItem["icon"] }) {
   const Glyph = capabilityIcons[type] ?? capabilityIcons.institution;
-  return <Glyph />;
+  return <Glyph className="size-6" />;
 }
 
 export function WhatWeDoCarousel({ items }: WhatWeDoCarouselProps) {
   const { editing, setPageField } = useEdit();
-  const railRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isMobileRail, setIsMobileRail] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches,
-  );
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-
-  const syncActiveIndex = useEffectEvent(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-capability-slide='true']"));
-    if (cards.length === 0) return;
-
-    const leadingEdge = rail.scrollLeft;
-    let nearestIndex = 0;
-    let nearestDistance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card, index) => {
-      const distance = Math.abs(card.offsetLeft - leadingEdge);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = index;
-      }
-    });
-
-    startTransition(() => {
-      setActiveIndex((current) => (current === nearestIndex ? current : nearestIndex));
-    });
-  });
-
-  const autoAdvance = useEffectEvent(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-capability-slide='true']"));
-    if (cards.length <= 1) return;
-
-    const targetIndex = activeIndex >= cards.length - 1 ? 0 : activeIndex + 1;
-    rail.scrollTo({
-      left: cards[targetIndex].offsetLeft - cards[0].offsetLeft,
-      behavior: "smooth",
-    });
-
-    startTransition(() => {
-      setActiveIndex(targetIndex);
-    });
-  });
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobileQuery = window.matchMedia("(max-width: 639px)");
-
-    const handleReducedMotion = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    const handleMobile = (event: MediaQueryListEvent) => {
-      setIsMobileRail(event.matches);
-    };
-
-    reducedMotion.addEventListener("change", handleReducedMotion);
-    mobileQuery.addEventListener("change", handleMobile);
-
-    return () => {
-      reducedMotion.removeEventListener("change", handleReducedMotion);
-      mobileQuery.removeEventListener("change", handleMobile);
-    };
-  }, []);
-
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-
-    syncActiveIndex();
-
-    const handleScroll = () => {
-      syncActiveIndex();
-    };
-
-    rail.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      rail.removeEventListener("scroll", handleScroll);
-    };
-  }, [items.length]);
-
-  useEffect(() => {
-    if (!isMobileRail || items.length <= 1 || isPaused || prefersReducedMotion) return;
-
-    const intervalId = window.setInterval(() => {
-      autoAdvance();
-    }, 4000);
-
-    return () => {
-      window.clearInterval(intervalId);
-    };
-  }, [items.length, isMobileRail, isPaused, prefersReducedMotion]);
 
   return (
-    <div
-      ref={railRef}
-      className="-mx-6 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:snap-none lg:mt-14 lg:grid-cols-4 lg:gap-5 [&::-webkit-scrollbar]:hidden"
-      onPointerEnter={() => setIsPaused(true)}
-      onPointerLeave={() => setIsPaused(false)}
-      onTouchStart={() => setIsPaused(true)}
-      onTouchEnd={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={(event) => {
-        const nextFocusedElement = event.relatedTarget;
-        if (!(nextFocusedElement instanceof Node) || !railRef.current?.contains(nextFocusedElement)) {
-          setIsPaused(false);
-        }
-      }}
-    >
-      {items.map((item, index) => (
-        <article
-          key={index}
-          data-capability-slide="true"
-          className="group flex h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col border border-[var(--line)] bg-white p-6 text-center transition duration-300 hover:border-[var(--blue)] sm:w-auto sm:shrink sm:snap-none sm:p-8 sm:text-left"
-        >
-          <div className="flex flex-col items-center gap-3 sm:items-start">
-            <span className="icon-tile icon-tile-lg">
-              <CapabilityIcon type={isCapabilityIcon(item.icon) ? item.icon : "institution"} />
-            </span>
-            {editing ? (
-              <label className="flex flex-col items-center gap-1 sm:items-start">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                  Icon
-                </span>
-                <select
-                  value={isCapabilityIcon(item.icon) ? item.icon : "institution"}
-                  onChange={(event) => {
-                    setPageField(`whatWeDo.capabilities.${index}.icon`, event.currentTarget.value);
-                  }}
-                  className="border border-[var(--line)] bg-white px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)]"
-                >
-                  {capabilityIconOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : null}
-            <p className="index-number index-number--quiet" aria-hidden="true">0{index + 1}</p>
-          </div>
-          <h3 className="type-title mt-5 text-[1.3rem] text-[var(--ink)] sm:text-[1.5rem]">
-            <EditableText value={item.title} path={`whatWeDo.capabilities.${index}.title`} />
-          </h3>
-          <p className="type-body mt-3 text-[0.95rem] text-[var(--muted)] sm:mt-4">
-            <EditableText value={item.body} path={`whatWeDo.capabilities.${index}.body`} multiline />
-          </p>
-        </article>
-      ))}
+    <div className="mt-14 sm:mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {items.map((item, index) => {
+        const iconKey = isCapabilityIcon(item?.icon) ? item.icon : "institution";
+        const href = (item as unknown as { href?: string })?.href || capabilityLinks[iconKey] || "/services";
+
+        return (
+          <Link
+            key={index}
+            href={href || "/services"}
+            aria-label={`Learn more about ${item.title}`}
+            className="group flex cursor-pointer flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-8 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--blue)]/40 hover:shadow-xl"
+          >
+            <div>
+              {/* Clean Icon Squircle */}
+              <div className="flex size-14 items-center justify-center rounded-2xl bg-slate-50 border border-slate-200/80 text-[var(--blue)] transition-all duration-300 group-hover:bg-[var(--blue)] group-hover:text-white group-hover:border-transparent group-hover:shadow-md group-hover:shadow-blue-500/20">
+                <CapabilityIcon type={iconKey} />
+              </div>
+
+              {editing ? (
+                <div className="mt-4" onClick={(e) => e.preventDefault()}>
+                  <label className="flex flex-col items-start gap-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      Icon
+                    </span>
+                    <select
+                      value={iconKey}
+                      onChange={(event) => {
+                        setPageField(`whatWeDo.capabilities.${index}.icon`, event.currentTarget.value);
+                      }}
+                      className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800"
+                    >
+                      {capabilityIconOptions.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              ) : null}
+
+              {/* Title */}
+              <h3 className="type-title mt-6 text-[1.2rem] sm:text-[1.3rem] font-bold text-slate-900 leading-snug transition-colors duration-200 group-hover:text-[var(--blue)]">
+                <EditableText value={item.title} path={`whatWeDo.capabilities.${index}.title`} />
+              </h3>
+
+              {/* Body Copy */}
+              <p className="type-body mt-3 text-[0.92rem] leading-relaxed text-slate-500">
+                <EditableText value={item.body} path={`whatWeDo.capabilities.${index}.body`} multiline />
+              </p>
+            </div>
+
+            {/* Simple, Clean Text Action */}
+            <div className="mt-8 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--blue)]" aria-hidden="true">
+              <span>Learn more</span>
+              <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

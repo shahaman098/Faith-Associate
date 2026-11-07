@@ -51,41 +51,42 @@ function DirectoryCard({
   pathPrefix: string;
 }) {
   return (
-    <article className="group relative flex flex-col bg-white">
-      <div className="media-frame relative aspect-[4/3] w-full overflow-hidden">
-        <EditableImage
-          src={item.image}
-          alt=""
-          path={`${pathPrefix}.${index}.image`}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover"
-        />
-        <span className="absolute left-0 top-0 flex size-12 items-center justify-center bg-[var(--navy)] text-[13px] font-semibold tracking-[0.08em] text-white sm:size-14">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-2 hover:border-[var(--blue)]/40 hover:shadow-[0_20px_35px_-8px_rgba(15,23,42,0.12)]">
+      <div>
+        <div className="media-frame relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
+          <EditableImage
+            src={item.image}
+            alt=""
+            path={`${pathPrefix}.${index}.image`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="media-zoom object-cover"
+          />
+          <span className="absolute left-3 top-3 flex items-center justify-center rounded-full bg-black/60 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 lg:p-7">
-        <div>
-          <p className="type-meta text-[var(--blue)]">
+        <div className="flex flex-1 flex-col pt-5">
+          <span className="rounded-full bg-[var(--blue-subtle)] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--blue)] w-fit">
             <EditableText value={item.eyebrow} path={`${pathPrefix}.${index}.eyebrow`} />
-          </p>
-          <h3 className="type-title mt-3 text-[1.3rem] text-[var(--ink)] transition group-hover:text-[var(--blue)]">
+          </span>
+          <h3 className="type-title mt-3 text-[1.25rem] text-[var(--ink)] transition duration-200 group-hover:text-[var(--blue)] sm:text-[1.35rem]">
             <Link href={`${basePath}/${item.slug}`}>
               <span className="absolute inset-0" aria-hidden="true" />
               <EditableText value={item.title} path={`${pathPrefix}.${index}.title`} />
             </Link>
           </h3>
-          <p className="type-body mt-3 line-clamp-2 text-[0.95rem] text-[var(--muted)]">
+          <p className="type-body mt-2.5 line-clamp-2 text-[0.95rem] leading-relaxed text-slate-500">
             <EditableText value={item.summary} path={`${pathPrefix}.${index}.summary`} multiline />
           </p>
         </div>
-        <span
-          aria-hidden="true"
-          className="mt-6 inline-flex size-11 items-center justify-center bg-[var(--soft)] text-[var(--blue)] transition group-hover:bg-[var(--red)] group-hover:text-white"
-        >
-          <ArrowIcon />
+      </div>
+
+      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+        <span>View details</span>
+        <span className="inline-flex size-8 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition duration-200 group-hover:bg-[var(--blue)] group-hover:text-white">
+          <ArrowIcon className="size-3.5" />
         </span>
       </div>
     </article>
@@ -139,15 +140,15 @@ export function EditorialDirectory({
       ) : null}
 
       {/* Intro — split, not a lonely centred column */}
-      <section className="band-tight band-soft">
+      <section className="py-14 sm:py-16 bg-slate-50 border-b border-slate-200/80">
         <div className="section-shell grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-16">
           <div>
-            <h2 className="type-display max-w-[16ch] text-[clamp(1.85rem,3.4vw,2.8rem)] text-[var(--ink)]">
+            <h2 className="type-display max-w-[16ch] text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--ink)]">
               <EditableText value={introTitle} path="introTitle" />
             </h2>
             <div className="rule-red mt-6" />
           </div>
-          <p className="type-body max-w-[40rem] text-[1.02rem] text-[var(--muted)] lg:text-[1.1rem]">
+          <p className="type-body max-w-[40rem] text-[1.05rem] leading-relaxed text-slate-600 lg:text-[1.125rem]">
             <EditableText value={introBody} path="introBody" multiline />
           </p>
         </div>
@@ -158,25 +159,25 @@ export function EditorialDirectory({
           <section
             key={cluster.id}
             id={cluster.id}
-            className={`band scroll-mt-24 ${clusterIndex % 2 === 0 ? "band-white" : "band-soft"}`}
+            className={`py-14 sm:py-18 scroll-mt-24 ${clusterIndex % 2 === 0 ? "bg-white" : "bg-slate-50/50"}`}
           >
             <div className="section-shell">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="type-eyebrow text-[var(--blue)]">
+                  <span className="type-eyebrow text-[var(--blue)]">
                     {String(clusterIndex + 1).padStart(2, "0")} / {String((clusters ?? []).length).padStart(2, "0")}
-                  </p>
-                  <h2 className="type-display mt-4 max-w-[18ch] text-[clamp(1.7rem,3vw,2.5rem)] text-[var(--ink)]">
+                  </span>
+                  <h2 className="type-display mt-3 max-w-[18ch] text-[clamp(1.85rem,3.2vw,2.65rem)] text-[var(--ink)]">
                     {cluster.title}
                   </h2>
                 </div>
                 {cluster.summary ? (
-                  <p className="type-body max-w-[32rem] text-[0.98rem] text-[var(--muted)]">
+                  <p className="type-body max-w-[32rem] text-[1rem] leading-relaxed text-slate-500">
                     {cluster.summary}
                   </p>
                 ) : null}
               </div>
-              <div className="mt-8 grid gap-px bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {cluster.items.map((item, index) => (
                   <DirectoryCard
                     key={item.slug}
@@ -191,9 +192,9 @@ export function EditorialDirectory({
           </section>
         ))
       ) : (
-        <section id="directory" className="band band-white scroll-mt-24">
+        <section id="directory" className="py-14 sm:py-18 bg-white scroll-mt-24">
           <div className="section-shell">
-            <div className="grid gap-px bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((item, index) => (
                 <DirectoryCard
                   key={item.slug}
@@ -209,34 +210,39 @@ export function EditorialDirectory({
       )}
 
       {/* Closing navy band: proof, then enquire */}
-      <section className="band band-navy">
+      <section className="relative isolate overflow-hidden bg-[#070d18] py-16 text-white sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(29,99,237,0.2)_0%,transparent_70%)] blur-3xl"
+        />
+
         <div className="section-shell">
-          <div className="grid gap-px bg-white/14 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             {proof.map((stat) => (
-              <div key={stat.label} className="bg-[var(--navy)] px-2 py-6 sm:px-6">
-                <p className="stat-figure text-white">{stat.value}</p>
-                <p className="type-meta mt-3">{stat.label}</p>
+              <div key={stat.label} className="rounded-2xl border border-white/12 bg-white/5 p-6 text-center backdrop-blur-md">
+                <p className="stat-figure text-[clamp(2rem,3.5vw,3rem)] text-white">{stat.value}</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-cyan-300 mt-2">{stat.label}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 grid gap-8 border-t border-white/14 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div className="mt-14 grid gap-8 border-t border-white/12 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
-              <p className="type-eyebrow">
+              <span className="type-eyebrow text-cyan-300">
                 <EditableText value={cta.eyebrow} path="footerCta.eyebrow" />
-              </p>
-              <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              </span>
+              <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(2.15rem,4vw,3.35rem)] text-white">
                 <EditableText value={cta.title} path="footerCta.title" />
               </h2>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-              <Link href="/contact" className="btn-primary w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-4 lg:justify-end">
+              <Link href="/contact" className="btn-primary">
                 <EditableText value={cta.label} path="footerCta.label" />
                 <ArrowIcon />
               </Link>
               <Link
                 href={basePath === "/services" ? "/projects" : "/services"}
-                className="btn-secondary w-full border-white text-white hover:bg-white hover:text-[var(--navy)] sm:w-auto"
+                className="btn-secondary border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white"
               >
                 {basePath === "/services" ? "See our projects" : "See our services"}
               </Link>

@@ -263,20 +263,22 @@ export default async function AboutPage() {
         secondaryHref="/contact"
       />
 
-      <section id="mission" className="grid scroll-mt-8 lg:grid-cols-2">
-        <div className="flex flex-col justify-center bg-[var(--soft)] px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 xl:px-16">
+      <section id="mission" className="grid scroll-mt-8 lg:grid-cols-2 border-b border-slate-200/80">
+        <div className="flex flex-col justify-center bg-slate-50/70 px-6 py-14 sm:px-10 sm:py-18 lg:px-14 lg:py-24 xl:px-20">
           <div className="max-w-xl">
-            <p className="type-eyebrow text-[var(--blue)]">Welcome to Faith Associates</p>
-            <h2 className="type-display mt-5 text-[clamp(1.75rem,4vw,2.65rem)] text-[var(--ink)]">
+            <span className="type-eyebrow text-[var(--blue)]">
+              Welcome to Faith Associates
+            </span>
+            <h2 className="type-display mt-4 text-[clamp(2rem,3.8vw,2.85rem)] text-[var(--ink)]">
               Our focus is on helping faith institutions lead with confidence.
             </h2>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3.5">
               <Link href="/contact" className="btn-primary">
                 Let&apos;s develop together <ArrowIcon />
               </Link>
               <Link
                 href="/services"
-                className="btn-secondary border-[var(--navy)] text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white"
+                className="btn-secondary text-slate-700 border-slate-300 hover:bg-slate-100"
               >
                 View all services
               </Link>
@@ -284,16 +286,16 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center bg-white px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 xl:px-16">
+        <div className="flex flex-col justify-center bg-white px-6 py-14 sm:px-10 sm:py-18 lg:px-14 lg:py-24 xl:px-20">
           <div className="max-w-xl">
-            <p className="type-body text-[1.02rem] text-[var(--muted)]">
+            <p className="type-body text-[1.05rem] leading-relaxed text-slate-600">
               Faith Associates was set up in 2004 as a non-theological consultancy to meet the needs of
               ethnic minority faith-based communities. We work in a culturally sensitive, multidisciplinary
               way to provide research, training, advice and guidance to support and influence the challenges
               faced by these communities. A key area of focus is developing institutional governance,
               improving strategic choices, and developing effective communication strategies.
             </p>
-            <p className="type-body mt-5 text-[1.02rem] text-[var(--muted)]">
+            <p className="type-body mt-5 text-[1.05rem] leading-relaxed text-slate-600">
               Faith Associates recognises the key roles places of worship play in providing guidance. We also
               recognise the difficulties faced by faith leaders and other key members of community
               institutions when providing guidance, sound thinking and educational experiences. With our years
@@ -301,9 +303,9 @@ export default async function AboutPage() {
               we can help.
             </p>
 
-            <div className="mt-10 border-t border-[var(--line)] pt-8">
-              <h3 className="type-title text-[1.35rem] text-[var(--ink)] sm:text-[1.5rem]">Our mission</h3>
-              <p className="type-body mt-4 text-[1.02rem] text-[var(--muted)]">
+            <div className="mt-10 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6">
+              <h3 className="type-title text-[1.3rem] text-[var(--ink)]">Our mission</h3>
+              <p className="type-body mt-2.5 text-[0.98rem] leading-relaxed text-slate-600">
                 Working with agencies concerned with business, education and government at local, regional,
                 national and international levels has enabled us to identify the misconceptions that face
                 faith-based communities and to work towards challenging these. Our work has focused on the
@@ -315,35 +317,35 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section id="history" className="scroll-mt-8 bg-[var(--navy)] text-white">
-        <div className="relative h-[280px] sm:h-[360px] lg:h-[440px]">
-          <Image
-            src="/assets/real/mosque-expo-awards-hall.jpg"
-            alt="Faith Associates event and community gathering"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,13,20,0.1),rgba(8,13,20,0.28))]" />
-        </div>
+      <section id="history" className="scroll-mt-8 bg-[#070d18] text-white py-16 sm:py-20 relative overflow-hidden">
+        <div className="section-shell">
+          <div className="mb-10 text-center max-w-2xl mx-auto">
+            <span className="type-eyebrow text-cyan-300">
+              Our Timeline
+            </span>
+            <h2 className="type-display mt-3 text-[clamp(2rem,3.8vw,3rem)] text-white">
+              Two decades of continuous impact
+            </h2>
+          </div>
 
-        <div className="section-shell relative px-8 py-10 sm:px-0 lg:py-12">
-          <div className="grid gap-10 lg:grid-cols-4 lg:gap-12">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {milestones.map((item) => (
-              <article key={item.title} className="border-t border-white/12 pt-5">
-                <p className="type-meta text-white/40">{item.year}</p>
-                <h3 className="type-title mt-3 text-[1.05rem] text-white sm:text-[1.15rem]">{item.title}</h3>
-                <p className="type-body mt-4 text-sm text-white/58">{item.body}</p>
+              <article key={item.title} className="rounded-3xl border border-white/12 bg-white/5 p-6 backdrop-blur-md">
+                <span className="rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-bold text-cyan-300">
+                  {item.year}
+                </span>
+                <h3 className="type-title mt-4 text-[1.15rem] text-white">{item.title}</h3>
+                <p className="type-body mt-2.5 text-sm text-slate-300 leading-relaxed">{item.body}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[var(--soft)] py-20 lg:py-24">
+      <section className="bg-slate-50/70 py-18 lg:py-24">
         <div className="section-shell">
           <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-            <div className="media-frame relative min-h-[420px]">
+            <div className="media-frame relative min-h-[420px] rounded-3xl overflow-hidden shadow-xl">
               <Image
                 src="/assets/real/about-fa-training-room.png"
                 alt="Faith Associates training session"
@@ -354,43 +356,45 @@ export default async function AboutPage() {
             </div>
 
             <div className="max-w-2xl">
-              <p className="type-eyebrow text-[var(--blue)]">
+              <span className="type-eyebrow text-[var(--blue)]">
                 Why choose Faith Associates
-              </p>
-              <h2 className="type-display mt-4 max-w-[32ch] text-[clamp(1.65rem,3.2vw,2.35rem)] text-[var(--ink)]">
+              </span>
+              <h2 className="type-display mt-4 max-w-[32ch] text-[clamp(1.85rem,3.4vw,2.65rem)] text-[var(--ink)]">
                 We build practical solutions for faith institutions.
               </h2>
-              <p className="type-body mt-6 max-w-xl text-[var(--muted)]">
+              <p className="type-body mt-5 max-w-xl text-[1.05rem] leading-relaxed text-slate-600">
                 Our consultancy combines policy understanding, community trust, programme delivery and sector
                 experience. That lets us design responses that are credible on paper and workable in practice.
               </p>
 
-              <div className="mt-10 border-t border-[var(--line)]">
+              <div className="mt-8 space-y-3">
                 {coreFocusAreas.map((item, index) => (
-                  <div key={item} className="flex items-center gap-5 border-b border-[var(--line)] py-5">
-                    <span className="capability-index">0{index + 1}</span>
-                    <span className="type-title text-sm text-[var(--ink)]">{item}</span>
+                  <div key={item} className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+                    <span className="flex size-8 items-center justify-center rounded-xl bg-[var(--blue-subtle)] text-xs font-bold text-[var(--blue)]">
+                      0{index + 1}
+                    </span>
+                    <span className="type-title text-sm font-semibold text-slate-800">{item}</span>
                   </div>
                 ))}
               </div>
 
-              <Link href="/contact" className="btn-primary mt-10">
+              <Link href="/contact" className="btn-primary mt-8">
                 Discover more
               </Link>
             </div>
           </div>
 
-          <div className="mt-16 border-t border-[var(--line)] pt-10">
-            <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-16 pt-12 border-t border-slate-200/80">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {valueCards.map((item) => (
-                <article key={item.title} className="flex gap-4">
-                  <ValueIcon type={item.icon} />
-                  <div>
-                    <h3 className="type-title text-[1.05rem] text-[var(--ink)] sm:text-[1.15rem]">
-                      {item.title}
-                    </h3>
-                    <p className="type-body mt-3 text-sm text-[var(--muted)]">{item.body}</p>
-                  </div>
+                <article key={item.title} className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+                  <span className="icon-tile icon-tile-sm rounded-2xl">
+                    <ValueIcon type={item.icon} />
+                  </span>
+                  <h3 className="type-title mt-4 text-[1.15rem] text-[var(--ink)]">
+                    {item.title}
+                  </h3>
+                  <p className="type-body mt-2.5 text-sm leading-relaxed text-slate-500">{item.body}</p>
                 </article>
               ))}
             </div>
@@ -398,18 +402,18 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--line)] bg-[var(--soft)] py-8">
+      <section className="border-y border-slate-200/80 bg-white py-12">
         <div className="section-shell grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {impactStats.map((item) => (
-            <article key={item.label} className="flex items-center gap-4">
-              <span className="inline-flex size-9 items-center justify-center border border-[var(--line)] bg-white text-[var(--ink)]">
+            <article key={item.label} className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-5 flex items-center gap-4">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                 <MiniCheckIcon />
               </span>
               <div>
-                <p className="type-display text-[clamp(1.75rem,3.2vw,2.5rem)] text-[var(--ink)]">
+                <p className="type-display text-[clamp(1.75rem,2.8vw,2.35rem)] text-[var(--ink)]">
                   {item.value}
                 </p>
-                <p className="type-meta mt-1 text-[var(--muted)]">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-0.5">
                   {item.label}
                 </p>
               </div>
@@ -468,23 +472,25 @@ export default async function AboutPage() {
       </section>
 
       {/* UN Sustainable Development Goals — restored from the live About page */}
-      <section id="sdgs" className="band band-soft scroll-mt-24">
+      <section id="sdgs" className="py-16 sm:py-20 bg-slate-50/70 border-b border-slate-200/80 scroll-mt-24">
         <div className="section-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
           <div>
-            <p className="type-eyebrow text-[var(--blue)]">United Nations</p>
+            <span className="type-eyebrow text-[var(--blue)]">
+              United Nations
+            </span>
             <h2 className="type-display mt-4 max-w-[18ch] text-[clamp(1.85rem,3.4vw,2.8rem)] text-[var(--ink)]">
               Working towards the UN Sustainable Development Goals.
             </h2>
-            <div className="rule-red mt-6" />
-            <p className="type-body mt-6 max-w-[36rem] text-[1.02rem] text-[var(--muted)]">
+            <div className="rule-red mt-5" />
+            <p className="type-body mt-5 max-w-[36rem] text-[1.02rem] leading-relaxed text-slate-600">
               Faith Associates, through some of its key strategic projects and programmes, has been working
               towards achieving the key United Nations Sustainable Development Goals shown here.
             </p>
-            <Link href="/international" className="btn-primary mt-8 w-full sm:w-auto">
+            <Link href="/international" className="btn-primary mt-8">
               Our international work <ArrowIcon />
             </Link>
           </div>
-          <div className="border border-[var(--line)] bg-white p-5 lg:p-7">
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-md">
             <Image
               src="/assets/about/un-sdgs.png"
               alt="The United Nations Sustainable Development Goals that Faith Associates works towards"
@@ -497,9 +503,9 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section id="partners" className="band band-white scroll-mt-24">
+      <section id="partners" className="py-16 sm:py-20 bg-white scroll-mt-24">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-          <div className="media-frame relative min-h-[360px]">
+          <div className="media-frame relative min-h-[360px] rounded-3xl overflow-hidden shadow-xl">
             <Image
               src="/assets/real/law-24.jpg"
               alt="Faith Associates partner gathering"
@@ -507,35 +513,40 @@ export default async function AboutPage() {
               sizes="(max-width: 1024px) 100vw, 34vw"
               className="object-cover"
             />
-            <span className="absolute bottom-6 right-6 inline-flex size-14 items-center justify-center border border-[var(--line)] bg-white/90 type-title text-sm text-[var(--ink)]">
+            <span className="absolute bottom-4 right-4 inline-flex size-14 items-center justify-center rounded-2xl bg-[#070d18]/90 text-white font-bold text-sm backdrop-blur-md shadow-lg">
               20+
             </span>
           </div>
 
-          <div className="pt-3">
-            <h2 className="type-display text-[clamp(1.75rem,4.8vw,2.85rem)] text-[var(--ink)]">
+          <div className="pt-2">
+            <span className="type-eyebrow text-[var(--blue)]">
+              Collaborative Impact
+            </span>
+            <h2 className="type-display mt-3 text-[clamp(1.85rem,4vw,2.85rem)] text-[var(--ink)]">
               Partnership built around context.
             </h2>
-            <div className="accent-rule mt-5" />
-            <p className="type-body mt-8 max-w-2xl text-lg text-[var(--muted)]">
+            <div className="rule-red mt-5" />
+            <p className="type-body mt-6 max-w-2xl text-[1.08rem] leading-relaxed text-slate-700 font-medium">
               Our strongest work is collaborative. We bring sector knowledge and a clear delivery method; partners bring the institutional context, lived experience and relationships that make change sustainable.
             </p>
-            <p className="type-body mt-5 max-w-2xl text-[1rem] text-[var(--muted)]">
+            <p className="type-body mt-4 max-w-2xl text-[1rem] leading-relaxed text-slate-500">
               That approach has supported long-term relationships across faith institutions, civil society, government, technology, sport and international development.
             </p>
-            <Link href="/about/clients" className="btn-secondary mt-8 border-[var(--navy)] text-[var(--navy)] hover:bg-[var(--navy)] hover:text-white">
+            <Link href="/about/clients" className="btn-secondary mt-8 text-slate-800 border-slate-300 hover:bg-slate-100">
               See our partners <ArrowIcon />
             </Link>
           </div>
         </div>
 
-        <div className="section-shell mt-14">
-          <p className="type-eyebrow text-[var(--blue)]">Partners and clients</p>
-          <div className="mt-7 grid grid-cols-2 gap-px border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3 lg:grid-cols-6">
+        <div className="section-shell mt-16">
+          <span className="type-eyebrow text-[var(--blue)]">
+            Partners and clients
+          </span>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {partnerLogos.map((logo) => (
               <div
                 key={logo.src}
-                className="flex items-center justify-center bg-white p-6"
+                className="flex h-28 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-md"
                 title={logo.alt}
               >
                 <Image
@@ -544,7 +555,7 @@ export default async function AboutPage() {
                   width={220}
                   height={120}
                   sizes="(max-width: 640px) 45vw, 16vw"
-                  className="h-14 w-auto object-contain opacity-80 transition hover:opacity-100"
+                  className="max-h-12 w-auto object-contain opacity-75 transition hover:opacity-100"
                 />
               </div>
             ))}
@@ -552,25 +563,28 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white pb-24">
-        <div className="section-shell border-t border-[var(--line)] pt-16">
+      <section className="bg-white py-16 sm:py-20 border-t border-slate-200/80">
+        <div className="section-shell">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h2 className="type-display text-[clamp(1.75rem,4.8vw,2.85rem)] text-[var(--ink)]">
+              <span className="type-eyebrow text-[var(--blue)]">
+                Platforms &amp; Initiatives
+              </span>
+              <h2 className="type-display mt-3 text-[clamp(1.85rem,4vw,2.85rem)] text-[var(--ink)]">
                 Clients trust Faith Associates.
               </h2>
             </div>
-            <p className="type-body max-w-md text-sm text-[var(--muted)]">
+            <p className="type-body max-w-md text-sm leading-relaxed text-slate-500">
               We support institutions with tailored consultancy, training, platform development and long-term
               partnership across the faith sector.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {trustMarks.map((item) => (
               <div
                 key={item}
-                className="flex min-h-[78px] items-center justify-center border border-[var(--line)] px-4 text-center type-title text-sm text-[var(--muted)]"
+                className="flex min-h-[84px] items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 text-center text-xs font-bold uppercase tracking-wider text-slate-700 shadow-xs hover:bg-white hover:shadow-md transition duration-200"
               >
                 {item}
               </div>
@@ -579,14 +593,16 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[var(--soft)] py-16 lg:py-20">
-        <div className="section-shell relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-10">
+      <section className="relative overflow-hidden bg-slate-50 py-16 lg:py-24 border-t border-slate-200/80">
+        <div className="section-shell relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14">
           <div>
-            <p className="type-eyebrow text-[var(--blue)]">Next step</p>
-            <h2 className="type-display mt-4 max-w-[14ch] text-[clamp(1.7rem,3.6vw,2.45rem)] text-[var(--ink)]">
+            <span className="type-eyebrow text-[var(--blue)]">
+              Next step
+            </span>
+            <h2 className="type-display mt-4 max-w-[14ch] text-[clamp(1.85rem,3.6vw,2.65rem)] text-[var(--ink)]">
               Let&apos;s develop together.
             </h2>
-            <p className="type-body mt-5 max-w-[36ch] text-[var(--muted)] lg:text-[1.05rem]">
+            <p className="type-body mt-5 max-w-[36ch] text-slate-600 lg:text-[1.05rem]">
               From local institutional development to national sector platforms, Faith Associates helps communities
               act with greater confidence, structure and purpose.
             </p>
@@ -595,11 +611,11 @@ export default async function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {archiveImages.map((image) => (
               <div
                 key={image.src}
-                className="media-frame relative aspect-[5/6] sm:aspect-[4/5]"
+                className="media-frame relative aspect-[5/6] sm:aspect-[4/5] rounded-3xl overflow-hidden shadow-lg"
               >
                 <Image
                   src={image.src}
@@ -608,7 +624,7 @@ export default async function AboutPage() {
                   sizes="(max-width: 1024px) 45vw, 28vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,24,38,0.02),rgba(10,24,38,0.14))]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070d18]/40 to-transparent" />
               </div>
             ))}
           </div>

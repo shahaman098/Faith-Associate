@@ -1,0 +1,7 @@
+2020-10-01T16:24:05+00:00 CRITICAL Uncaught Error: Call to undefined function wp_using_themes() in /home/faithas2/public_html/wp-includes/template-loader.php:7
+Stack trace:
+#0 /home/faithas2/public_html/wp-blog-header.php(19): require_once()
+#1 /home/faithas2/public_html/index.php(18): require('/home/faithas2/...')
+#2 {main}
+  thrown in /home/faithas2/public_html/wp-includes/template-loader.php on line 7
+

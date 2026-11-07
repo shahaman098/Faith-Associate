@@ -5,118 +5,116 @@ import type { HomeBlocks } from "@/lib/cms/types";
 import { EditableImage } from "./cms/EditableImage";
 import { EditableText } from "./cms/EditableText";
 import { useEdit } from "./cms/EditProvider";
-import { ArrowIcon, capabilityIcons, type CapabilityIconName } from "./icons";
 import { guidedSupportContent, guidedSupportTopics as topics } from "../data/guided-support";
 
 type Topic = HomeBlocks["guidedSupport"]["topics"][number];
 
-function topicHref(topic: Topic) {
-  return topic.href ?? topic.destinations[0]?.href ?? "/services";
-}
+const pillClassName =
+  "inline-flex items-center gap-2 cursor-pointer rounded-full border border-slate-200 bg-white px-5 py-3 text-left text-[0.9375rem] font-medium text-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--blue)] hover:bg-[var(--blue-subtle)] hover:text-[var(--blue)] hover:shadow-md";
 
-function TopicIcon({ name }: { name?: string }) {
-  const Glyph = capabilityIcons[(name ?? "institution") as CapabilityIconName] ?? capabilityIcons.institution;
-  return <Glyph />;
+const legacyTitle = "We champion the bold to achieve the extraordinary.";
+const funnelTitle = "Which service do you require?";
+const funnelBody = "Choose the area you need and we will take you straight to the right page.";
+
+const canonicalTopics = new Map(topics.map((topic) => [topic.label, topic]));
+
+function topicHref(topic: Topic) {
+  const canonicalTopic = canonicalTopics.get(topic.label);
+  return canonicalTopic?.href ?? topic.href ?? topic.destinations?.[0]?.href ?? "/services";
 }
 
 export function GuidedSupportSection({ content }: { content?: HomeBlocks["guidedSupport"] }) {
   const { editing } = useEdit();
   const data = content ?? guidedSupportContent;
   const activeTopics = data.topics?.length ? data.topics : topics;
+  const displayTitle = data.title === legacyTitle ? funnelTitle : data.title;
+  const displayBody = data.body === guidedSupportContent.body || data.title === legacyTitle ? funnelBody : data.body;
 
   return (
-    <section className="band band-soft">
-      <div className="section-shell grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start lg:gap-14">
-        <div className="lg:sticky-rail">
-          <p className="type-eyebrow text-[var(--blue)]">Guided support</p>
-          <h2 className="type-display mt-4 max-w-[18ch] text-[clamp(1.9rem,3.4vw,2.9rem)] text-[var(--ink)]">
-            <EditableText value={data.title} path="guidedSupport.title" />
-          </h2>
-          <div className="rule-red mt-5" />
-          <p className="type-body mt-5 max-w-[34rem] text-[1.02rem] text-[var(--muted)]">
-            <EditableText value={data.body} path="guidedSupport.body" multiline />
-          </p>
-
-          <div className="media-frame relative mt-8 aspect-[5/3] w-full overflow-hidden lg:aspect-[4/3]">
+    <section className="band band-soft relative isolate overflow-hidden">
+      <div className="section-shell grid gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-16">
+        <div className="relative">
+          <div className="media-frame relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-[0_20px_40px_-15px_rgba(15,23,42,0.15)] sm:aspect-[5/3] lg:aspect-auto lg:h-[500px] lg:max-w-[460px]">
             <EditableImage
               src={data.image}
               alt="Faith Associates trainer delivering a community workshop"
               path="guidedSupport.image"
               positionPath="guidedSupport.imagePosition"
               fill
-              sizes="(max-width: 1024px) 100vw, 420px"
+              sizes="(max-width: 1024px) 100vw, 460px"
               quality={90}
               defaultPosition="62% 50%"
               className="object-cover"
             />
           </div>
-
-          <Link href="/services" className="btn-primary mt-8 w-full sm:w-auto">
-            Browse all services <ArrowIcon />
-          </Link>
+          {/* Floating Experience Badge */}
+          <div className="absolute -bottom-5 -right-2 sm:-right-4 rounded-2xl border border-white/80 bg-white/90 p-4 shadow-xl backdrop-blur-xl hidden sm:flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--blue)] text-white shadow-md">
+              <span className="font-bold text-sm">20+</span>
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Track Record</p>
+              <p className="text-sm font-semibold text-slate-800">Years supporting faith leaders</p>
+            </div>
+          </div>
         </div>
 
-        <div className="grid gap-px bg-[var(--line)] sm:grid-cols-2">
-          {activeTopics.map((topic, index) => {
-            const href = topicHref(topic);
-            return (
-              <article key={topic.label} className="group relative bg-white p-6 lg:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="icon-tile">
-                    <TopicIcon name={topic.icon} />
-                  </span>
-                  <span className="index-number index-number--quiet" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+        <div className="min-w-0 max-w-[720px] pt-0 text-center md:text-left lg:pt-1">
+          <span className="type-eyebrow mb-3 text-[var(--blue)]">
+            Guided support
+          </span>
+          <h2 className="type-display mx-auto max-w-[22ch] text-[clamp(1.85rem,3.4vw,2.85rem)] text-[var(--ink)] md:mx-0">
+            {editing ? (
+              <EditableText value={displayTitle} path="guidedSupport.title" />
+            ) : (
+              displayTitle
+            )}
+          </h2>
+          <p className="type-body mx-auto mt-4 max-w-[32rem] text-[1rem] leading-relaxed text-slate-500 md:mx-0 lg:mt-5 lg:text-[1.08rem]">
+            {editing ? (
+              <EditableText value={displayBody} path="guidedSupport.body" multiline />
+            ) : (
+              displayBody
+            )}
+          </p>
 
-                <h3 className="type-title mt-5 text-[1.2rem] text-[var(--ink)]">
-                  {editing ? (
-                    <EditableText
-                      value={topic.label}
-                      path={`guidedSupport.topics.${index}.label`}
-                    />
-                  ) : (
-                    <Link href={href} className="transition group-hover:text-[var(--blue)]">
-                      <span className="absolute inset-0" aria-hidden="true" />
-                      {topic.label}
-                    </Link>
-                  )}
-                </h3>
+          <div className="mt-8 pt-2 lg:mt-10 lg:pt-4">
+            <h3 className="type-title text-[clamp(1.1rem,1.8vw,1.35rem)] text-[var(--ink)]">
+              What do you need help with?
+            </h3>
 
-                {topic.summary ? (
-                  <p className="type-body mt-2.5 text-[0.95rem] text-[var(--muted)]">
-                    <EditableText
-                      value={topic.summary}
-                      path={`guidedSupport.topics.${index}.summary`}
-                      multiline
-                    />
-                  </p>
-                ) : null}
+            <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+              {activeTopics.map((topic, index) => {
+                const href = topicHref(topic);
+                if (editing) {
+                  return (
+                    <span key={`${topic.label}-${index}`} className={pillClassName}>
+                      <EditableText
+                        value={topic.label}
+                        path={`guidedSupport.topics.${index}.label`}
+                      />
+                    </span>
+                  );
+                }
 
-                {topic.destinations.length ? (
-                  <div className="relative z-10 mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[var(--line)] pt-4">
-                    {topic.destinations.map((destination) => (
-                      <Link
-                        key={destination.href}
-                        href={destination.href}
-                        className="type-meta text-[var(--blue)] underline-offset-4 transition hover:underline"
-                      >
-                        {destination.label}
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+                return (
+                  <Link key={`${topic.label}-${index}`} href={href} className={pillClassName}>
+                    <span>{topic.label}</span>
+                    <span className="text-xs text-slate-400">→</span>
+                  </Link>
+                );
+              })}
+            </div>
 
-                <span
-                  aria-hidden="true"
-                  className="mt-5 inline-flex size-9 items-center justify-center bg-[var(--soft)] text-[var(--blue)] transition group-hover:bg-[var(--red)] group-hover:text-white"
-                >
-                  <ArrowIcon />
-                </span>
-              </article>
-            );
-          })}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+              <Link
+                href="/services"
+                className="btn-primary"
+              >
+                Browse all services
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

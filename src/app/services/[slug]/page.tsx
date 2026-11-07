@@ -74,6 +74,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const serviceEntry = serviceRecord ?? offeringRecord;
   const service = serviceEntry ? ({ slug: serviceEntry.slug, ...serviceEntry.data } as typeof services[number]) : getService(slug);
   if (!service) notFound();
+  const displayService = service;
 
   const entryType = serviceEntry?.type === "service_offering" ? "service_offering" : "service";
   // A catalogue edited through the CMS is stored on the service entry itself, so the
@@ -115,7 +116,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (catalogue) {
     return (
       <CmsEntry type={entryType} slug={slug} data={entryData}>
-        <ServiceCataloguePage category={service} catalogue={catalogue} settings={settings} />
+        <ServiceCataloguePage category={displayService} catalogue={catalogue} settings={settings} />
       </CmsEntry>
     );
   }
@@ -126,12 +127,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       })) as Publication[]
     : [];
 
-  const relatedItems = relatedServicesFor(service);
+  const relatedItems = relatedServicesFor(displayService);
 
   return (
     <CmsEntry type={entryType} slug={slug} data={entryData}>
       <EditorialDetailPage
-        data={service}
+        data={displayService}
         relatedPublications={relatedPublications}
         relatedItems={relatedItems}
         settings={settings}

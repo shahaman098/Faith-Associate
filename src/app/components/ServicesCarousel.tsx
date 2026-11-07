@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 import { EditableImage } from "./cms/EditableImage";
 import { EditableText } from "./cms/EditableText";
 import { useEdit } from "./cms/EditProvider";
@@ -20,11 +19,23 @@ type ServicesCarouselProps = {
   items: ServiceSlide[];
 };
 
+const programmeCopy: Record<ServiceIcon, string> = {
+  sport: "Opening sport and physical activity to faith communities.",
+  security: "Protecting places of worship and the people who use them.",
+  leadership: "Developing trustees, managers and imams to lead well.",
+  environment: "Practical environmental standards for mosques and centres.",
+};
+
+function isServiceIcon(value: string): value is ServiceIcon {
+  return value === "sport" || value === "security" || value === "leadership" || value === "environment";
+}
+
 function ServiceIconMark({ type }: { type: ServiceIcon }) {
   const common = {
     viewBox: "0 0 32 32",
     fill: "none",
     "aria-hidden": true as const,
+    className: "size-5",
   };
 
   if (type === "sport") {
@@ -105,243 +116,93 @@ function ServiceIconMark({ type }: { type: ServiceIcon }) {
   );
 }
 
+/**
+ * Four programmes, four equal tiles.
+ *
+ * The previous layout promoted item 0 into a large hero and squeezed the other
+ * three into thin image-plus-text rows, which read as an afterthought against a
+ * headline that promises four flagship programmes. Each programme now gets the
+ * same full-bleed portrait tile: photograph, icon tile, quiet numeral, title,
+ * one line of copy and a route in.
+ */
+const tileClassName =
+  "group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--blue)]/40 hover:shadow-xl";
+
 export function ServicesCarousel({ items }: ServicesCarouselProps) {
   const { editing } = useEdit();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isMobileRail, setIsMobileRail] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches,
-  );
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-
-  const syncActiveIndex = useEffectEvent(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-service-slide='true']"));
-    if (cards.length === 0) return;
-
-    const leadingEdge = rail.scrollLeft;
-    let nearestIndex = 0;
-    let nearestDistance = Number.POSITIVE_INFINITY;
-
-    cards.forEach((card, index) => {
-      const distance = Math.abs(card.offsetLeft - leadingEdge);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = index;
-      }
-    });
-
-    startTransition(() => {
-      setActiveIndex((current) => (current === nearestIndex ? current : nearestIndex));
-    });
-  });
-
-  const autoAdvance = useEffectEvent(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-
-    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-service-slide='true']"));
-    if (cards.length <= 1) return;
-
-    const targetIndex = activeIndex >= cards.length - 1 ? 0 : activeIndex + 1;
-    rail.scrollTo({
-      left: cards[targetIndex].offsetLeft - cards[0].offsetLeft,
-      behavior: "smooth",
-    });
-
-    startTransition(() => {
-      setActiveIndex(targetIndex);
-    });
-  });
-
-  useEffect(() => {
-    const node = rootRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.18 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobileQuery = window.matchMedia("(max-width: 639px)");
-
-    const handleReducedMotion = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    const handleMobile = (event: MediaQueryListEvent) => {
-      setIsMobileRail(event.matches);
-    };
-
-    reducedMotion.addEventListener("change", handleReducedMotion);
-    mobileQuery.addEventListener("change", handleMobile);
-
-    return () => {
-      reducedMotion.removeEventListener("change", handleReducedMotion);
-      mobileQuery.removeEventListener("change", handleMobile);
-    };
-  }, []);
-
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-
-    syncActiveIndex();
-
-    const handleScroll = () => {
-      syncActiveIndex();
-    };
-
-    rail.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      rail.removeEventListener("scroll", handleScroll);
-    };
-  }, [items.length]);
-
-  useEffect(() => {
-    if (!isMobileRail || items.length <= 1 || isPaused || prefersReducedMotion) return;
-
-    const intervalId = window.setInterval(() => {
-      autoAdvance();
-    }, 4000);
-
-    return () => {
-      window.clearInterval(intervalId);
-    };
-  }, [items.length, isMobileRail, isPaused, prefersReducedMotion]);
+  if (!items.length) return null;
 
   return (
-    <div ref={rootRef} className="mt-10 sm:mt-12 lg:mt-14">
-      <div
-        ref={railRef}
-        className="
-          -mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5
-          [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
-          sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0
-          lg:grid-cols-4 lg:gap-6
-        "
-        onPointerEnter={() => setIsPaused(true)}
-        onPointerLeave={() => setIsPaused(false)}
-        onTouchStart={() => setIsPaused(true)}
-        onTouchEnd={() => setIsPaused(false)}
-        onFocusCapture={() => setIsPaused(true)}
-        onBlurCapture={(event) => {
-          const nextFocusedElement = event.relatedTarget;
-          if (!(nextFocusedElement instanceof Node) || !railRef.current?.contains(nextFocusedElement)) {
-            setIsPaused(false);
-          }
-        }}
-      >
-        {items.map((service, index) => {
-          const reveal = visible
-            ? "translate-y-0 opacity-100"
-            : "translate-y-6 opacity-0";
+    <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 xl:grid-cols-4">
+      {items.map((service, index) => {
+        const icon = isServiceIcon(service.icon) ? service.icon : "security";
 
-          const cardClassName = `
-                group relative isolate flex aspect-[3/4] w-[calc(100vw-2.75rem)] shrink-0 snap-center
-                flex-col justify-end overflow-hidden bg-[var(--navy)]
-                transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
-                sm:w-auto sm:shrink sm:snap-none sm:aspect-[4/5]
-                lg:aspect-[3/4]
-                ${reveal}
-                focus-visible:z-10 focus-visible:outline focus-visible:outline-2
-                focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--blue)]
-              `;
-
-          const cardBody = (
-            <>
+        const tile = (
+          <>
+            {/* Top Media Frame */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
               <EditableImage
                 src={service.image}
-                alt={service.title || "Service image"}
+                alt={service.title || "Flagship programme"}
                 path={`servicesCarousel.items.${index}.image`}
                 positionPath={`servicesCarousel.items.${index}.imagePosition`}
                 fill
-                sizes="(max-width: 640px) 72vw, (max-width: 1024px) 50vw, 25vw"
-                defaultPosition="center 22%"
-                className="object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                defaultPosition="center 25%"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(7,19,29,0.08)_0%,rgba(7,19,29,0.2)_38%,rgba(7,19,29,0.82)_72%,rgba(7,19,29,0.96)_100%)] transition duration-500 group-hover:bg-[linear-gradient(180deg,rgba(7,19,29,0.12)_0%,rgba(7,19,29,0.28)_34%,rgba(7,19,29,0.88)_70%,rgba(7,19,29,0.98)_100%)]"
-              />
+              {/* Floating badges on photo */}
+              <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-white/90 text-slate-900 shadow-md backdrop-blur-md">
+                  <ServiceIconMark type={icon} />
+                </span>
+                <span className="rounded-full bg-slate-950/70 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white shadow-md backdrop-blur-md">
+                  0{index + 1}
+                </span>
+              </div>
+            </div>
 
-              <div
-                className={`relative z-10 flex flex-col gap-4 p-5 sm:gap-5 sm:p-6 lg:p-7 ${
-                  editing ? "pointer-events-none" : ""
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="icon-tile icon-tile--ghost transition duration-300 group-hover:border-[var(--blue)] group-hover:bg-[var(--blue)]">
-                    <ServiceIconMark type={service.icon} />
-                  </span>
-                  <span className="index-number index-number--on-navy" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="type-title text-[1.3rem] leading-snug text-white sm:text-[1.45rem]">
-                    <EditableText value={service.title} path={`servicesCarousel.items.${index}.title`} />
-                  </h3>
-                  <span className="type-cta mt-3 inline-flex items-center gap-2 text-white/78 transition duration-300 group-hover:text-[var(--blue-light)]">
-                    Explore
-                    <ArrowIcon className="size-4 transition duration-300 group-hover:translate-x-0.5" />
-                  </span>
-                </div>
+            {/* Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div>
+                <span
+                  aria-hidden="true"
+                  className="block h-[3px] w-8 rounded-full bg-gradient-to-r from-red to-[#fb7185] transition-all duration-300 group-hover:w-14"
+                />
+                <h3 className="type-title mt-4 text-[1.2rem] font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-[var(--blue)] sm:text-[1.3rem]">
+                  <EditableText value={service.title} path={`servicesCarousel.items.${index}.title`} />
+                </h3>
+                <p className="type-body mt-2.5 text-[0.92rem] leading-relaxed text-slate-600">
+                  {programmeCopy[icon]}
+                </p>
               </div>
 
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[var(--red)] transition duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
-              />
-            </>
-          );
-
-          if (editing) {
-            return (
-              <div
-                key={service.title}
-                data-service-slide="true"
-                style={{ transitionDelay: visible ? `${index * 80}ms` : "0ms" }}
-                className={cardClassName}
-              >
-                {cardBody}
+              <div className="mt-6 border-t border-slate-100 pt-4">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--blue)] transition duration-200">
+                  Explore programme
+                  <ArrowIcon className="size-3.5 transition duration-200 group-hover:translate-x-1" />
+                </span>
               </div>
-            );
-          }
+            </div>
+          </>
+        );
 
+        if (editing) {
           return (
-            <Link
-              key={service.title}
-              href={service.href}
-              data-service-slide="true"
-              style={{ transitionDelay: visible ? `${index * 80}ms` : "0ms" }}
-              className={cardClassName}
-            >
-              {cardBody}
-            </Link>
+            <div key={service.title || index} className={tileClassName}>
+              {tile}
+            </div>
           );
-        })}
-      </div>
+        }
+
+        return (
+          <Link key={service.title || index} href={service.href || "/services"} className={tileClassName}>
+            {tile}
+          </Link>
+        );
+      })}
     </div>
   );
 }

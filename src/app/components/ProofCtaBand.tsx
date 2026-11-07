@@ -29,33 +29,40 @@ export function ProofCtaBand({
   proof?: { value: string; label: string }[];
 }) {
   return (
-    <section className="band band-navy">
+    <section className="relative isolate overflow-hidden bg-[#070d18] py-16 sm:py-20 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(29,99,237,0.2)_0%,transparent_70%)] blur-3xl"
+      />
+
       <div className="section-shell">
-        <div className="grid gap-px bg-white/14 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3">
           {proof.map((stat) => (
-            <div key={stat.label} className="bg-[var(--navy)] px-2 py-6 sm:px-6">
-              <p className="stat-figure text-[clamp(1.9rem,3.2vw,3rem)] text-white">{stat.value}</p>
-              <p className="type-meta mt-3 text-[10px] leading-tight sm:text-[11px]">{stat.label}</p>
+            <div key={stat.label} className="rounded-2xl border border-white/12 bg-white/5 p-6 text-center backdrop-blur-md">
+              <p className="text-[clamp(1.85rem,3.2vw,2.75rem)] font-extrabold tracking-tight text-white whitespace-nowrap leading-none">{stat.value}</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-cyan-300 mt-2.5">{stat.label}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 grid gap-8 border-t border-white/14 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div className="mt-14 grid gap-8 border-t border-white/12 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <p className="type-eyebrow">{eyebrow}</p>
-            <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+            <span className="type-eyebrow text-cyan-300">
+              {eyebrow}
+            </span>
+            <h2 className="type-display mt-4 max-w-[16ch] text-[clamp(2.15rem,4vw,3.35rem)] text-white">
               {title}
             </h2>
-            <div className="rule-red mt-6" />
+            <div className="rule-red mt-5" />
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-            <Link href={primaryHref} className="btn-primary w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-4 lg:justify-end">
+            <Link href={primaryHref} className="btn-primary">
               {primaryLabel} <ArrowIcon />
             </Link>
             {secondaryLabel && secondaryHref ? (
               <Link
                 href={secondaryHref}
-                className="btn-secondary w-full border-white text-white hover:bg-white hover:text-[var(--navy)] sm:w-auto"
+                className="btn-secondary border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white"
               >
                 {secondaryLabel}
               </Link>

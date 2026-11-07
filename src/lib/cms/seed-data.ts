@@ -1,4 +1,5 @@
 import { eventPages as events } from "@/app/data/events";
+import { featuredPublications, publicationTabs } from "@/app/data/featured-publications";
 import { guidedSupportContent } from "@/app/data/guided-support";
 import { publications } from "@/app/data/publications";
 import { serviceCatalogues, serviceOfferings } from "@/app/data/service-catalogues";
@@ -188,9 +189,9 @@ const homeBlocks: HomeBlocks = {
     ],
   },
   servicesCarousel: {
-    eyebrow: "What we deliver",
-    title: "Key Strategic Services",
-    body: "Flagship programmes spanning sport, security, leadership and environmental practice.",
+    eyebrow: "Key strategic services",
+    title: "Four flagship programmes.",
+    body: "Sport, security, leadership and environmental practice — the work that runs through mosques, madrassahs and community institutions.",
     items: [
       { title: "Inclusivity in Sports", image: "/assets/inclusivity-sport.png", href: "/sport", icon: "sport" },
       { title: "Security in Places of Worship", image: "/assets/real/security-training-session.jpg", href: "/projects/mosque-security", icon: "security" },
@@ -210,13 +211,8 @@ const homeBlocks: HomeBlocks = {
   featuredPublications: {
     eyebrow: "Featured publication",
     title: "Standards, toolkits and reports.",
-    tabs: [{ id: "all", label: "All" }, { id: "Mosque Standards", label: "Standards" }, { id: "Vision", label: "Vision" }, { id: "Awards", label: "Awards" }, { id: "Governance", label: "Governance" }],
-    items: [
-      { id: "zakat-guide", category: "Mosque Standards", type: "Guide", date: "2026", title: "Mosque Collecting and Distributing Zakat Locally", image: "https://www.faithassociates.co.uk/wp-content/uploads/2026/03/Al-Fuqara-1.png", href: "/publications/zakat" },
-      { id: "beacon-vision", category: "Vision", type: "Plan", date: "2020-2050", title: "Beacon Mosque Vision 2020-2050", image: "https://www.faithassociates.co.uk/wp-content/uploads/2019/12/Beacon-Mosque-Vision-2020-50-page-001.jpg", href: "/publications/beacon-mosque-vision-2020-2050" },
-      { id: "beacon-awards-booklet", category: "Awards", type: "Booklet", date: "2025", title: "8th British Beacon Mosque Awards 2025 Booklet", image: "https://www.faithassociates.co.uk/wp-content/uploads/2026/01/WhatsApp-Image-2025-11-26-at-17.38.01-600x849-1.jpeg", href: "/publications/8th-british-beacon-mosque-awards-2025-booklet" },
-      { id: "activity-report", category: "Governance", type: "Report", date: "2024", title: "Faith Associates 2024 Activity Report", image: "https://www.faithassociates.co.uk/wp-content/uploads/2024/12/Faith-Associates-2024-Report-1.png", href: "/publications/faith-associates-2024-activity-report" },
-    ],
+    tabs: publicationTabs,
+    items: featuredPublications,
   },
   contactTeaser: {
     eyebrow: "Get in touch",

@@ -23,6 +23,15 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  await supabase.auth.getUser();
+  try {
+    await Promise.race([
+      supabase.auth.getUser(),
+      new Promise((_, reject) => {
+        setTimeout(() => reject(new Error("cms-timeout")), 2000);
+      }),
+    ]);
+  } catch {
+    // If the CMS host is paused, keep the existing response rather than hanging the request.
+  }
   return supabaseResponse;
 }

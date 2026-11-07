@@ -195,143 +195,124 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#eef3f3] text-[var(--ink)] lg:absolute lg:inset-x-0 lg:bg-transparent lg:text-white">
-      {/* Mobile utility tabs */}
-      <div className="grid grid-cols-3 overflow-hidden rounded-t-[10px] text-white lg:hidden">
-        <Link
-          href="/#contact"
-          className="flex h-9 items-center justify-center bg-[var(--blue-dark)] text-[11px] font-extrabold uppercase tracking-[0.12em]"
-        >
-          Offices
-        </Link>
-        <Link
-          href="/services"
-          className="flex h-9 items-center justify-center bg-[var(--blue)] text-[11px] font-extrabold uppercase tracking-[0.12em]"
-        >
-          Services
-        </Link>
-        <Link
-          href="/contact"
-          className="flex h-9 items-center justify-center bg-[var(--red)] text-[11px] font-extrabold uppercase tracking-[0.12em]"
-        >
-          Contact
-        </Link>
-      </div>
-
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#070d18]/85 text-white backdrop-blur-xl transition-all duration-300 lg:absolute lg:inset-x-0 lg:border-b lg:border-white/10 lg:bg-[#070d18]/60 lg:backdrop-blur-lg">
       {/* Desktop utility bar */}
-      <div className="hidden border-b border-white/10 bg-[#0b1824]/86 text-white backdrop-blur-md lg:block">
-        <div className="section-shell flex h-9 items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
-          <EditableText
-            value={tagline}
-            path="header.tagline"
-            scope="settings"
-            as="p"
-          />
+      <div className="hidden border-b border-white/10 bg-[#04070d]/50 text-white backdrop-blur-md lg:block">
+        <div className="section-shell flex h-9 items-center justify-between text-[11px] font-medium uppercase tracking-[0.14em] text-white/70">
+          <div className="flex items-center gap-2">
+            <EditableText
+              value={tagline}
+              path="header.tagline"
+              scope="settings"
+              as="p"
+            />
+          </div>
           <div className="flex items-center gap-5">
             <SocialLinks />
             <span aria-hidden="true" className="h-3 w-px bg-white/20" />
-            <Link href="/services" className="transition hover:text-white">
+            <Link href="/services" className="transition duration-200 hover:text-white">
               Services
             </Link>
-            <a href={`tel:${phoneTel}`} className="transition hover:text-white">
+            <a href={`tel:${phoneTel}`} className="transition duration-200 hover:text-white">
               <EditableText value={phone} path="header.phone" scope="settings" as="span" />
             </a>
-            <Link href="/contact" className="text-[var(--red)] transition hover:text-white">
+            <Link
+              href="/contact"
+              className="font-semibold text-[var(--red)] transition duration-200 hover:text-white"
+            >
               Contact
             </Link>
           </div>
         </div>
       </div>
 
-      <nav ref={navRef} className="border-b border-[rgba(7,26,63,0.12)] lg:border-white/12">
-        {/* Mobile branding row */}
-        <div className="relative flex h-[72px] items-center justify-between px-4 lg:hidden">
+      <nav ref={navRef}>
+        {/* Mobile branding row — Clean, modern, unified */}
+        <div className="relative flex h-16 items-center justify-between px-4 lg:hidden">
           <button
             type="button"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={toggleMenu}
-            className={
-              menuOpen
-                ? "inline-flex size-11 cursor-pointer items-center justify-center rounded-md border border-[#0b2a4a] text-[#0b2a4a] transition hover:bg-[#0b2a4a] hover:text-white"
-                : "inline-flex size-11 cursor-pointer items-center justify-center text-[#0b2a4a] transition hover:text-[var(--red)]"
-            }
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20"
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
 
-          <Link href="/" aria-label="Faith Associates home" className="absolute left-1/2 -translate-x-1/2">
+          <Link href="/" aria-label="Faith Associates home" className="flex items-center">
             <Image
               src="/assets/faith-associates-logo.png"
               alt="Faith Associates"
-              width={150}
-              height={82}
+              width={140}
+              height={70}
               priority
-              className="h-11 w-auto object-contain"
+              className="h-9 w-auto object-contain"
             />
           </Link>
 
           <Link
             href="/contact"
-            className="inline-flex border border-[#0b2a4a] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0b2a4a] transition hover:bg-[#0b2a4a] hover:text-white"
+            className="inline-flex items-center justify-center rounded-full bg-[var(--red)] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-white shadow-[0_2px_10px_rgba(244,63,94,0.35)] transition hover:opacity-90"
           >
             Enquire
           </Link>
         </div>
 
         {/* Desktop branding row */}
-        <div className="section-shell hidden h-[86px] items-center justify-between lg:flex">
-          <Link href="/" aria-label="Faith Associates home" className="shrink-0">
+        <div className="section-shell hidden h-20 items-center justify-between lg:flex">
+          <Link href="/" aria-label="Faith Associates home" className="shrink-0 transition duration-200 hover:opacity-90">
             <Image
               src="/assets/faith-associates-logo.png"
               alt="Faith Associates"
               width={165}
               height={90}
               priority
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
           </Link>
 
-          <div className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+          <div className="hidden items-center gap-1 xl:flex 2xl:gap-2">
             {navigation.map((item) => (
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 py-8 text-[14px] font-semibold tracking-[0.005em] text-white/88 transition hover:text-white focus-visible:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium text-white/85 transition duration-200 hover:bg-white/10 hover:text-white focus-visible:text-white"
                 >
                   {item.label}
-                  {item.children ? <ChevronDownIcon className="size-4" /> : null}
+                  {item.children ? <ChevronDownIcon className="size-3.5 opacity-70 transition duration-200 group-hover:rotate-180" /> : null}
                 </Link>
                 {item.children ? (
-                  <div className="invisible absolute left-1/2 top-[72px] w-72 -translate-x-1/2 translate-y-2 border border-white/12 bg-[#0b1824]/98 p-3 opacity-0 shadow-[0_24px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    {item.children.map(([label, href]) => (
-                      <Link
-                        key={href}
-                        href={href}
-                        className="flex items-center justify-between border-b border-white/10 px-3 py-3.5 text-[15px] font-medium text-white/76 transition last:border-0 hover:bg-white/8 hover:text-white"
-                      >
-                        {label}
-                        <span aria-hidden="true">↗</span>
-                      </Link>
-                    ))}
+                  <div className="invisible absolute left-1/2 top-full mt-2 w-72 -translate-x-1/2 translate-y-2 rounded-2xl border border-white/15 bg-[#070d18]/95 p-2.5 opacity-0 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-2xl transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className="grid gap-1">
+                      {item.children.map(([label, href]) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
+                        >
+                          {label}
+                          <span aria-hidden="true" className="text-xs text-white/40">↗</span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 ) : null}
               </div>
             ))}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-3">
             <Link
               href="/publications"
               aria-label="Search publications"
-              className="inline-flex size-10 items-center justify-center text-white/76 transition hover:text-white"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/85 backdrop-blur-md transition hover:bg-white/20 hover:text-white"
             >
               <SearchIcon />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex bg-white px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0b1824] transition hover:bg-[var(--red)] hover:text-white"
+              className="btn-primary"
             >
               Work with us
             </Link>
@@ -341,7 +322,7 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               onClick={toggleMenu}
-              className="inline-flex size-11 cursor-pointer items-center justify-center text-white transition hover:text-[var(--red)] xl:hidden"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 xl:hidden"
             >
               {menuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
@@ -351,7 +332,7 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
         {menuOpen ? (
           <div
             id="mobile-navigation"
-            className="fixed inset-x-0 bottom-0 top-[108px] overflow-y-auto bg-[#eef3f3] px-4 pb-10 pt-5 text-[#0b2a4a] lg:top-[126px] xl:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-[#070d18]/96 px-5 pb-12 pt-6 text-white backdrop-blur-2xl lg:top-[116px] xl:hidden"
           >
             <form onSubmit={handleSearch} className="relative">
               <label htmlFor="mobile-nav-search" className="sr-only">
@@ -362,19 +343,19 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="I'm looking for..."
-                className="h-12 w-full rounded-md border border-[#d7dee4] bg-white px-4 pr-12 text-[15px] text-[#0b2a4a] outline-none placeholder:text-[#8a949e] focus:border-[#0b2a4a]"
+                placeholder="Search publications &amp; services..."
+                className="h-12 w-full rounded-2xl border border-white/15 bg-white/10 px-4 pr-12 text-[15px] text-white outline-none placeholder:text-white/45 focus:border-[var(--blue-light)] focus:bg-white/15"
               />
               <button
                 type="submit"
                 aria-label="Search"
-                className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center text-[#5a6672]"
+                className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center text-white/60 hover:text-white"
               >
                 <SearchIcon />
               </button>
             </form>
 
-            <div className="mt-6 border-t border-[#d5dde4]">
+            <div className="mt-6 divide-y divide-white/10 border-t border-white/10">
               {mobileNavigation.map((item) => {
                 const hasChildren = Boolean(item.children?.length);
                 const isOpen = openSection === item.label;
@@ -385,37 +366,35 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
                       key={item.href}
                       href={item.href}
                       onClick={closeMenu}
-                      className="relative flex items-center justify-center border-b border-[#d5dde4] py-5 text-center text-[17px] font-bold tracking-[-0.01em] text-[#0b2a4a]"
+                      className="flex items-center justify-between py-4 text-[16px] font-semibold tracking-[-0.01em] text-white/90 transition hover:text-[var(--blue-light)]"
                     >
                       <span>{item.label}</span>
-                      <span className="absolute right-1 inline-flex size-8 items-center justify-center text-[#0b2a4a]">
-                        <ChevronDownIcon className="size-4" />
-                      </span>
+                      <span aria-hidden="true" className="text-white/40">→</span>
                     </Link>
                   );
                 }
 
                 return (
-                  <div key={item.href} className="border-b border-[#d5dde4]">
+                  <div key={item.href} className="py-2">
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenSection(isOpen ? null : item.label)}
-                      className="relative flex w-full items-center justify-center py-5 text-center text-[17px] font-bold tracking-[-0.01em] text-[#0b2a4a]"
+                      className="flex w-full items-center justify-between py-3 text-[16px] font-semibold tracking-[-0.01em] text-white/90"
                     >
                       <span>{item.label}</span>
-                      <span className="absolute right-1 inline-flex size-8 items-center justify-center text-[#0b2a4a]">
+                      <span className="inline-flex size-7 items-center justify-center rounded-full bg-white/10 text-white/70">
                         <ChevronDownIcon
-                          className={`size-4 transition ${isOpen ? "rotate-180" : ""}`}
+                          className={`size-4 transition duration-200 ${isOpen ? "rotate-180" : ""}`}
                         />
                       </span>
                     </button>
                     {isOpen ? (
-                      <div className="pb-4">
+                      <div className="mb-2 mt-1 space-y-1 rounded-2xl bg-white/5 p-2">
                         <Link
                           href={item.href}
                           onClick={closeMenu}
-                          className="block py-2.5 text-center text-sm font-semibold text-[#3d6b7a]"
+                          className="block rounded-xl px-3 py-2 text-sm font-semibold text-[var(--blue-light)] hover:bg-white/10"
                         >
                           View all {item.label.toLowerCase()}
                         </Link>
@@ -424,7 +403,7 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
                             key={href}
                             href={href}
                             onClick={closeMenu}
-                            className="block py-2.5 text-center text-sm font-medium text-[#52627d]"
+                            className="block rounded-xl px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
                           >
                             {label}
                           </Link>
@@ -434,6 +413,22 @@ export function SiteHeader({ settings }: { settings?: SiteSettingsData | null })
                   </div>
                 );
               })}
+            </div>
+
+            <div className="mt-8 grid gap-3">
+              <Link
+                href="/contact"
+                onClick={closeMenu}
+                className="btn-primary w-full justify-center text-center"
+              >
+                Work with us
+              </Link>
+              <a
+                href={`tel:${phoneTel}`}
+                className="btn-secondary w-full justify-center border-white/20 text-center text-white hover:bg-white/10"
+              >
+                Call {phone}
+              </a>
             </div>
           </div>
         ) : null}

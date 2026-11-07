@@ -136,27 +136,36 @@ export function NewsUpdatesCarousel({ items }: NewsUpdatesCarouselProps) {
     >
       {items.map((item, index) => {
         const body = (
-          <>
-            <div className="media-frame relative aspect-[16/10]">
-              <EditableImage
-                src={item.image}
-                alt={item.title || "News image"}
-                path={`newsCarousel.items.${index}.image`}
-                positionPath={`newsCarousel.items.${index}.imagePosition`}
-                fill
-                sizes="(max-width: 768px) 85vw, 33vw"
-                className="media-zoom object-cover"
-              />
+          <div className="group flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-2 hover:border-[var(--blue)]/40 hover:shadow-[0_20px_35px_-8px_rgba(15,23,42,0.12)]">
+            <div>
+              <div className="media-frame relative aspect-[16/10] overflow-hidden rounded-2xl">
+                <EditableImage
+                  src={item.image}
+                  alt={item.title || "News image"}
+                  path={`newsCarousel.items.${index}.image`}
+                  positionPath={`newsCarousel.items.${index}.imagePosition`}
+                  fill
+                  sizes="(max-width: 768px) 85vw, 33vw"
+                  className="media-zoom object-cover"
+                />
+              </div>
+              <div className={`flex flex-1 flex-col pt-5 text-left ${editing ? "pointer-events-none" : ""}`}>
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-[var(--blue-subtle)] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--blue)]">
+                    <EditableText value={item.meta} path={`newsCarousel.items.${index}.meta`} />
+                  </span>
+                </div>
+                <h3 className="type-title mt-3 line-clamp-2 text-[1.125rem] text-slate-800 transition duration-200 group-hover:text-[var(--blue)] md:text-[1.25rem]">
+                  <EditableText value={item.title} path={`newsCarousel.items.${index}.title`} />
+                </h3>
+              </div>
             </div>
-            <div className={`flex flex-1 flex-col pt-5 text-left ${editing ? "pointer-events-none" : ""}`}>
-              <p className="type-meta text-[var(--blue)]">
-                <EditableText value={item.meta} path={`newsCarousel.items.${index}.meta`} />
-              </p>
-              <h3 className="type-title mt-2.5 text-[1.125rem] text-[var(--ink)] transition duration-300 group-hover:text-[var(--blue)] md:text-[1.2rem]">
-                <EditableText value={item.title} path={`newsCarousel.items.${index}.title`} />
-              </h3>
+
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+              <span>Read article</span>
+              <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </div>
-          </>
+          </div>
         );
 
         if (editing) {
@@ -164,7 +173,7 @@ export function NewsUpdatesCarousel({ items }: NewsUpdatesCarouselProps) {
             <div
               key={item.title}
               data-news-slide="true"
-              className="group flex min-h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col md:min-w-0 md:w-auto md:shrink md:snap-none"
+              className="flex min-h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col md:min-w-0 md:w-auto md:shrink md:snap-none"
             >
               {body}
             </div>
@@ -174,9 +183,9 @@ export function NewsUpdatesCarousel({ items }: NewsUpdatesCarouselProps) {
         return (
           <Link
             key={item.title}
-            href={item.href}
+            href={item.href || "/news"}
             data-news-slide="true"
-            className="group flex min-h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col md:min-w-0 md:w-auto md:shrink md:snap-none"
+            className="flex min-h-full w-[calc(100vw-2.75rem)] shrink-0 snap-center flex-col md:min-w-0 md:w-auto md:shrink md:snap-none"
           >
             {body}
           </Link>

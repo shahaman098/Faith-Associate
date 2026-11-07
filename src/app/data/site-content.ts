@@ -279,8 +279,11 @@ export const projects: EditorialPageData[] = [
     slug: "mosque-support-helpline",
     eyebrow: "Institutional support",
     title: "Mosque Support Helpline",
-    summary: "A practical route to advice, guidance and specialist support for mosque leaders and volunteers.",
+    summary:
+      "Dedicated advisory and incident response for UK places of worship.",
     image: "/assets/real/about-fa-training-room.png",
+    externalUrl: "https://www.themshl.org",
+    ctaLabel: "Visit the helpline",
     intro: [
       "Mosque leaders regularly face governance, safeguarding, staffing, finance and operational questions without easy access to specialist advice.",
       "The Mosque Support Helpline connects institutions to relevant guidance and helps leadership teams identify the right next step.",

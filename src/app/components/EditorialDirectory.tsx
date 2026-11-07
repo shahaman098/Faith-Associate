@@ -67,8 +67,11 @@ export function EditorialDirectory({
       <section className="py-12 lg:py-20">
         <div className="section-shell">
           <div className="grid gap-y-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-16">
-            {items.map((item, index) => (
-              <Link href={`${basePath}/${item.slug}`} key={item.slug} className="group block">
+            {items.map((item, index) => {
+              const href = item.externalUrl ?? `${basePath}/${item.slug}`;
+              const external = Boolean(item.externalUrl);
+              const cardClassName = "group block";
+              const cardInner = (
                 <div className="media-frame relative aspect-[1.25/1]">
                   <Image
                     src={item.image}
@@ -93,8 +96,24 @@ export function EditorialDirectory({
                     <ArrowIcon />
                   </span>
                 </div>
-              </Link>
-            ))}
+              );
+
+              return external ? (
+                <a
+                  href={href}
+                  key={item.slug}
+                  className={cardClassName}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {cardInner}
+                </a>
+              ) : (
+                <Link href={href} key={item.slug} className={cardClassName}>
+                  {cardInner}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

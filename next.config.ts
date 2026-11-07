@@ -52,7 +52,16 @@ const nextConfig: NextConfig = {
       { source: "/eco-mosque", destination: "/projects/eco-mosque", permanent: true },
       { source: "/fattahcup", destination: "/projects/fattah-cup", permanent: true },
       { source: "/emancup2024", destination: "/projects/eman-cup", permanent: true },
-      { source: "/mosque-support-helpline", destination: "/projects/mosque-support-helpline", permanent: true },
+      {
+        source: "/mosque-support-helpline",
+        destination: "https://www.themshl.org",
+        permanent: true,
+      },
+      {
+        source: "/projects/mosque-support-helpline",
+        destination: "https://www.themshl.org",
+        permanent: true,
+      },
       { source: "/imams-online", destination: "/projects/imams-online", permanent: true },
 
       { source: "/football", destination: "/sport", permanent: true },

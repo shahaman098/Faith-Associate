@@ -2,7 +2,7 @@
 import json
 import pathlib
 
-root = pathlib.Path("/Users/efi/Documents/Faith Associates/Faith-Associate")
+root = pathlib.Path("/Users/efi/Work Projects/Faith Associates/OLD Nextjs site")
 seed = json.loads(pathlib.Path("/tmp/fa-cms-seed.json").read_text())
 parts: list[str] = []
 

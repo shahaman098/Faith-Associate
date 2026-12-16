@@ -54,3 +54,9 @@ docs/rendered-all-services-content-v2/
 docs/rendered-all-services-content-v3/
 docs/rendered-proposed-service-content-v2/
 docs/rendered-service-comparison/
+
+# Large WordPress upload media kept out of this public repo; originals are in the WordPress backups
+public/wp-content/uploads/2020/05/Social-Distancing-Videos-*.mp4
+public/wp-content/uploads/2016.zip
+public/wp-content/uploads/2018.zip
+public/wp-content/uploads/2023/02/MDC_FOR-TWITTER-2-20sec_TEACHERS_Testimonials.mp4
